@@ -1,0 +1,197 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{lmodern}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+
+% --- GLYPHS & FONTS ---
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% --- PAGE SETUP ---
+\pagestyle{fancy}
+\fancyhf{} 
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% --- FORMATTING SECTIONS ---
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% --- CUSTOM COMMANDS ---
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+% --- HEADER ---
+\begin{center}
+    \textbf{\Huge \scshape Saicharan Chintha} \\ \vspace{2pt}
+    \small +91-9666464284 $|$ 
+    \href{mailto:saicharan.chintha2889@gmail.com}{\underline{saicharan.chintha2889@gmail.com}} $|$ 
+    \href{https://linkedin.com/in/saicharanchintha2889}{\underline{linkedin.com/in/saicharanchintha2889}} $|$
+    \href{https://github.com/SCChintha}{\underline{github.com/SCChintha}}
+\end{center}
+
+
+% --- OBJECTIVE ---
+\section{Objective}
+\small B.Tech CSE student specializing in Cloud Native Applications \& DevOps. Combines practical experience in Docker, Kubernetes, and automated scripting with demonstrated team leadership from hackathons. Seeking a Cloud/DevOps internship to design, deploy, and maintain scalable infrastructure solutions.
+
+
+% --- EDUCATION ---
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {K L University}{Vaddeswaram, Andhra Pradesh}
+      {Bachelor of Technology in Computer Science and Engineering -- CGPA: 9.38}{2024 -- 2028 (Expected)}
+      \resumeItemListStart
+        \resumeItem{\textbf{Honors:} Embedded Systems \& Edge AI $|$ \textbf{Specialization:} Cloud Native Applications \& DevOps}
+        \resumeItem{\textbf{Relevant Coursework:} Data Structures \& Algorithms, DBMS, Operating Systems, Computer Networks, Full Stack Development, Cloud Infrastructure \& Services}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {State Board of Intermediate Education}{Telangana}
+      {Intermediate (MPC) -- 943 / 1000}{2022 -- 2024}
+
+    \resumeSubheading
+      {Gurukul Vidyapeeth High School}{Ibrahimpatnam, Telangana}
+      {Secondary School Certificate (SSC) -- CGPA: 10.0}{2022}
+  \resumeSubHeadingListEnd
+
+
+% --- SKILLS ---
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      \textbf{Cloud Native \& DevOps}{: Docker, Kubernetes, Helm, CI/CD Pipelines, Microsoft Azure (AZ-900), Linux} \\
+      \textbf{Programming Languages}{: Java, Python, C, SQL, Bash} \\
+      \textbf{Web Technologies}{: React.js, HTML5, CSS3, RESTful APIs} \\
+      \textbf{Systems \& Edge AI}{: RTOS Concepts, Microcontroller Interfacing, Edge Inference, TinyML} \\
+      \textbf{Developer Tools}{: Git, GitHub Copilot, VS Code, Postman}
+    }}
+ \end{itemize}
+
+
+% --- EXPERIENCE & INTERNSHIPS ---
+\section{Experience \& Internships}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {DevOps \& Cloud Automation Virtual Intern}{Remote}
+      {AICTE \& EduSkills}{Apr 2026 -- Jun 2026}
+      \resumeItemListStart
+        \resumeItem{Completed a structured 10-week curriculum covering cloud architecture, container lifecycle management, CI/CD automation concepts, and Infrastructure as Code (IaC).}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Cybersecurity Virtual Intern}{Remote}
+      {AICTE, Vodafone Idea Foundation \& Edunet Foundation}{Mar 2026 -- Apr 2026}
+      \resumeItemListStart
+        \resumeItem{Evaluated vulnerability assessment workflows and implemented access control policies aligned with industry network defense baselines.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+% --- PROJECTS & HACKATHONS ---
+\section{Projects \& Hackathons}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{Skill Intelligence Platform (SIH)} $|$ \emph{Java, Spring Boot, MySQL, REST APIs}}{Sept 2026}
+      \resumeItemListStart
+        \resumeItem{Led a 6-member team to build a competency mapping service for MoSPI aligned with the iGOT Karmayogi framework.}
+        \resumeItem{Engineered Spring Boot REST APIs and relational schemas with JWT authentication for role-based access.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Constitution Awareness Web Application} $|$ \emph{Java, Spring Boot, HTML5, CSS3, MySQL}}{Nov 2025}
+      \resumeItemListStart
+        \resumeItem{Created an educational web portal featuring interactive modules on Fundamental Rights and Constitutional structures.}
+        \resumeItem{Built REST endpoints and managed database persistence using Spring Data JPA to track user progress.}
+      \resumeItemListEnd
+
+      \resumeProjectHeading
+      {\textbf{Student Attendance Monitoring System (SIH)} $|$ \emph{Java, Spring Boot, MySQL, Linux}}{Sept 2025}
+      \resumeItemListStart
+        \resumeItem{Developed backend services for automated attendance record ingestion and institution-level analytics (SIH25016).}
+        \resumeItem{Implemented transactional validation endpoints and optimized SQL queries for high-frequency submissions.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+% --- CERTIFICATIONS & ACHIEVEMENTS ---
+\section{Certifications \& Achievements}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Certifications:} Microsoft Certified: Azure Fundamentals (AZ-900), GitHub Copilot Certified \\
+     \textbf{Competitive Programming:} Solved 200+ algorithmic problems across LeetCode, CodeChef, and HackerRank \\
+     \textbf{Achievements:} Team Lead in Smart India Hackathon (SIH) Internal Rounds (2025, 2026)
+    }}
+ \end{itemize}
+
+
+% --- CODING PLATFORMS ---
+\section{Coding Platforms}
+ \begin{itemize}[leftmargin=0in, label={}]
+   \item \small{
+    \faLaptopCode\ \href{https://leetcode.com/u/chinthasaicharan/}{\underline{Leetcode}} \hfill \faCode\ \href{https://www.codechef.com/users/kl_2400030039}{\underline{CodeChef}} \hfill \faCogs\ \href{https://www.hackerrank.com/profile/kl2400030039}{\underline{HackerRank}}
+   }
+ \end{itemize}
+
+\end{document}
