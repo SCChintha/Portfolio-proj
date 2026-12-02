@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <linearGradient id="cpBg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cpLine" x1="120" y1="300" x2="680" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+    <linearGradient id="cpArea" x1="0" y1="180" x2="0" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.0" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#cpBg)" />
+  <circle cx="670" cy="70" r="150" fill="#6366f1" opacity="0.12" />
+  <circle cx="140" cy="430" r="140" fill="#14b8a6" opacity="0.1" />
+  <!-- Mock Browser/Dashboard Window -->
+  <rect x="64" y="48" width="672" height="404" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2" />
+  <rect x="64" y="48" width="672" height="42" rx="18" fill="#1e293b" opacity="0.7" />
+  <circle cx="94" cy="69" r="6" fill="#ef4444" opacity="0.8" />
+  <circle cx="114" cy="69" r="6" fill="#f59e0b" opacity="0.8" />
+  <circle cx="134" cy="69" r="6" fill="#10b981" opacity="0.8" />
+  <rect x="164" y="59" width="210" height="20" rx="6" fill="#0f172a" />
+  <text x="180" y="73" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">cluster://prod-ap-south-1</text>
+  <!-- Top Metric Cards -->
+  <rect x="92" y="112" width="194" height="74" rx="12" fill="#131c2e" stroke="#1e293b" />
+  <text x="110" y="138" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Active Pods</text>
+  <text x="110" y="168" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">128 / 128</text>
+  <circle cx="262" cy="134" r="5" fill="#14b8a6" />
+
+  <rect x="303" y="112" width="194" height="74" rx="12" fill="#131c2e" stroke="#1e293b" />
+  <text x="321" y="138" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">P99 Latency</text>
+  <text x="321" y="168" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">18.4 ms</text>
+  <rect x="424" y="152" width="54" height="20" rx="10" fill="#14b8a6" fill-opacity="0.16" />
+  <text x="433" y="166" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="11">-22%</text>
+
+  <rect x="514" y="112" width="194" height="74" rx="12" fill="#131c2e" stroke="#1e293b" />
+  <text x="532" y="138" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Cluster Uptime</text>
+  <text x="532" y="168" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">99.98%</text>
+  <!-- Telemetry Chart Panel -->
+  <rect x="92" y="206" width="616" height="218" rx="14" fill="#131c2e" stroke="#1e293b" />
+  <text x="114" y="236" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="600">CPU &amp; Memory Telemetry Stream</text>
+  <g stroke="#1e293b" stroke-dasharray="4 4">
+    <line x1="114" y1="270" x2="684" y2="270" />
+    <line x1="114" y1="320" x2="684" y2="320" />
+    <line x1="114" y1="370" x2="684" y2="370" />
+  </g>
+  <path d="M114 358 C170 342, 210 296, 260 308 C310 320, 355 256, 415 268 C475 280, 520 228, 580 242 C630 254, 655 218, 684 224 L684 398 L114 398 Z" fill="url(#cpArea)" />
+  <path d="M114 358 C170 342, 210 296, 260 308 C310 320, 355 256, 415 268 C475 280, 520 228, 580 242 C630 254, 655 218, 684 224" stroke="url(#cpLine)" stroke-width="4" stroke-linecap="round" />
+  <circle cx="415" cy="268" r="6" fill="#6366f1" stroke="#f8fafc" stroke-width="2" />
+  <circle cx="580" cy="242" r="6" fill="#14b8a6" stroke="#f8fafc" stroke-width="2" />
+</svg>
