@@ -206,7 +206,11 @@ export function Hero() {
               </p>
               <p className="pl-4">
                 <span className="text-indigo-700 dark:text-indigo-300">&quot;degree&quot;</span>:{' '}
-                <span className="text-teal-700 dark:text-teal-300">&quot;B.Tech. CS &apos;26&quot;</span>,
+                <span className="text-teal-700 dark:text-teal-300">&quot;{profileData.heroSpec.degree}&quot;</span>,
+              </p>
+              <p className="pl-4">
+                <span className="text-indigo-700 dark:text-indigo-300">&quot;cgpa&quot;</span>:{' '}
+                <span className="text-teal-700 dark:text-teal-300">&quot;{profileData.heroSpec.cgpa}&quot;</span>,
               </p>
               <p className="pl-4">
                 <span className="text-indigo-700 dark:text-indigo-300">&quot;location&quot;</span>:{' '}
@@ -215,14 +219,18 @@ export function Hero() {
               <p className="pl-4">
                 <span className="text-indigo-700 dark:text-indigo-300">&quot;stack&quot;</span>: [
                 <span className="text-slate-700 dark:text-slate-200">
-                  &quot;React&quot;, &quot;JavaScript&quot;, &quot;Go&quot;, &quot;K8s&quot;
+                  {profileData.heroSpec.stack.map((tech, i) => (
+                    <span key={tech}>
+                      &quot;{tech}&quot;{i < profileData.heroSpec.stack.length - 1 ? ', ' : ''}
+                    </span>
+                  ))}
                 </span>
                 ],
               </p>
               <p className="pl-4">
                 <span className="text-indigo-700 dark:text-indigo-300">&quot;currentlyExploring&quot;</span>:{' '}
                 <span className="text-teal-700 dark:text-teal-300">
-                  &quot;Distributed Systems &amp; RAG&quot;
+                  &quot;{profileData.heroSpec.currentlyExploring}&quot;
                 </span>
               </p>
               <p className="text-slate-500 dark:text-slate-400">{'}'}</p>
