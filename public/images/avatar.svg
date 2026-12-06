@@ -46,7 +46,7 @@
   <circle cx="222" cy="173" r="3" fill="#0f172a" />
   <path d="M186 206C194 214 206 214 214 206" stroke="#8a4b38" stroke-width="3.5" stroke-linecap="round" />
   <!-- Floating developer badge -->
-  <rect x="24" y="24" width="132" height="32" rx="10" fill="#0f172a" fill-opacity="0.85" stroke="#6366f1" stroke-opacity="0.5" />
+  <rect x="24" y="24" width="152" height="32" rx="10" fill="#0f172a" fill-opacity="0.85" stroke="#6366f1" stroke-opacity="0.5" />
   <circle cx="42" cy="40" r="4.5" fill="#14b8a6" />
-  <text x="55" y="44" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">CS &apos;26 // Dev</text>
+  <text x="55" y="44" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">KLEF &apos;28 // Java</text>
 </svg>
