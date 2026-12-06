@@ -1,60 +1,69 @@
 /**
- * Portfolio Profile, Skills, Experience & Education Data
- * ------------------------------------------------------
- * Update your personal info, social URLs, resume path, skills,
- * experience timeline, and coursework in this single file.
+ * Portfolio Profile, Skills, Experience (Internships / Hackathons / Certifications) & Education Data
+ * ---------------------------------------------------------------------------------------------------
+ * Update your personal info, social links, resume path, skills,
+ * sectioned experience entries, and academic details in this file.
  */
 
 /** Personal details, bio, highlights, and contact integration config */
 export const profileData = {
-  name: 'Aarav Nair',
-  initials: 'AN',
-  role: 'CS Undergrad | Full-Stack & Cloud/DevOps Enthusiast',
+  name: 'Chintha Sai Charan',
+  initials: 'CSC',
+  role: 'Software Engineering | Backend Engineering | Distributed Systems',
   roles: [
-    'Full-Stack Developer',
-    'Cloud & DevOps Enthusiast',
-    'Distributed Systems Builder',
-    'Open-Source Contributor',
+    'Engineering Backend Systems with Java',
+    'Designing Microservices with Spring Boot',
+    'Algorithmic Problem Solving (200+ LeetCode)',
+    'Building AI Applications with Spring AI',
+    'Cloud Native & DevOps Engineering',
   ],
   heroIntro:
-    'Computer Science undergraduate crafting resilient full-stack applications, cloud-native APIs, and automated CI/CD workflows.',
-  location: 'Bengaluru, India',
-  email: 'aarav.nair.dev@example.com',
-  githubUrl: 'https://github.com/aarav-nair-dev',
-  linkedinUrl: 'https://www.linkedin.com/in/aarav-nair-cs',
+    'Engineering scalable backend systems, solving complex algorithmic problems, and building intelligent applications with Java, Spring Boot, Microservices, and Cloud-Native DevOps.',
+  location: 'Andhra Pradesh, India (KLEF)',
+  email: 'saicharan.chintha2889@gmail.com',
+  githubUrl: 'https://github.com/SCChintha',
+  linkedinUrl: 'https://www.linkedin.com/in/saicharanchintha2889/',
+  leetcodeUrl: 'https://leetcode.com/',
+  codechefUrl: 'https://www.codechef.com/',
   // Place your PDF in `public/resume.pdf` or replace with an external HTTPS link.
   resumeUrl: 'resume.pdf',
   avatarUrl: 'images/avatar.svg',
-  avatarAlt: 'Illustrated developer portrait of Aarav Nair, Computer Science undergraduate',
-  availability: 'Open to 2026 SWE & Cloud Internships / New Grad Roles',
+  avatarAlt: 'Illustrated developer portrait of Chintha Sai Charan, Computer Science undergraduate',
+  availability: "B.Tech. CSE (2024–2028) • Open to Backend & Cloud SWE Internships",
+  heroSpec: {
+    degree: "B.Tech. CSE '28 (KLEF)",
+    cgpa: '9.38 / 10',
+    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker'],
+    currentlyExploring: 'Spring AI, Microservices & RAG',
+  },
   aboutParagraphs: [
-    "I'm a final-year B.Tech. Computer Science & Engineering student passionate about building fast, dependable software from frontend interfaces down to containerized cloud infrastructure.",
-    'Over the last three years, I have interned on high-throughput backend systems, reached the Smart India Hackathon national finals, and built open-source developer tools focused on observability and real-time collaboration.',
-    'Outside coursework, I lead technical workshops for our campus ACM chapter and enjoy benchmarking database queries, automating deployments with GitHub Actions, and exploring applied AI tooling.',
+    "I'm a Computer Science undergraduate at Koneru Lakshmaiah Education Foundation (KLEF), specializing in Cloud Native Application Engineering and DevOps with Honors in Embedded Systems & Edge Intelligence.",
+    'My engineering focus spans backend application development, microservices architecture, algorithmic problem-solving in Java (200+ LeetCode solved, CodeChef 2-Star), and cloud infrastructure.',
+    "I work primarily with Java and the Spring ecosystem — building clean, maintainable services with Spring Boot, Spring Data JPA, OpenFeign, and API Gateways — while exploring Spring AI, LLMs, Ollama, and RAG with PostgreSQL pgvector. Outside engineering, I enjoy graphic design, competitive badminton, fitness, and travel.",
   ],
   highlights: [
     {
-      label: 'University',
-      value: 'VIT Vellore',
-      detail: 'B.Tech. Computer Science (9.14 CGPA)',
+      label: 'Institution',
+      value: 'KLEF (K L University)',
+      detail: 'B.Tech. CSE • 9.38 / 10 CGPA',
       icon: 'university',
     },
     {
-      label: 'Graduation',
-      value: 'Class of 2026',
-      detail: 'Available May 2026 onward',
+      label: 'Academic Period',
+      value: '2024 – 2028',
+      detail: 'Cloud Native & DevOps Specialization',
       icon: 'graduation',
     },
     {
-      label: 'Focus Areas',
-      value: 'Full-Stack & Cloud',
-      detail: 'React, Go/Node.js, Kubernetes, AWS',
+      label: 'Core Focus',
+      value: 'Java & Spring Boot',
+      detail: 'Microservices, Cloud & Spring AI',
       icon: 'focus',
     },
     {
-      label: 'Location',
-      value: 'Bengaluru, India',
-      detail: 'Open to remote & relocation',
+      label: 'Problem Solving',
+      value: '200+ LeetCode',
+      detail: 'CodeChef 2-Star • DSA in Java',
       icon: 'location',
     },
   ],
@@ -71,138 +80,157 @@ export const profileData = {
   },
 };
 
-/** Skills grouped into 5 categories */
+/** Skills grouped into 5 clear categories */
 export const skillCategories = [
   {
     id: 'languages',
     title: 'Languages',
     subtitle: 'Core programming & query languages',
     skills: [
-      { name: 'TypeScript', icon: 'code' },
-      { name: 'JavaScript (ES2024)', icon: 'terminal' },
+      { name: 'Java (Primary)', icon: 'coffee' },
+      { name: 'C', icon: 'binary' },
       { name: 'Python', icon: 'cpu' },
-      { name: 'Go', icon: 'zap' },
-      { name: 'Java', icon: 'coffee' },
-      { name: 'C++', icon: 'binary' },
+      { name: 'JavaScript', icon: 'terminal' },
       { name: 'SQL', icon: 'database' },
-      { name: 'Bash', icon: 'terminal' },
-    ],
-  },
-  {
-    id: 'frontend',
-    title: 'Frontend',
-    subtitle: 'Accessible, responsive user interfaces',
-    skills: [
-      { name: 'React', icon: 'atom' },
-      { name: 'Next.js', icon: 'globe' },
-      { name: 'Tailwind CSS', icon: 'palette' },
-      { name: 'Vite', icon: 'zap' },
-      { name: 'Framer Motion', icon: 'sparkles' },
       { name: 'HTML5 & CSS3', icon: 'layout' },
     ],
   },
   {
     id: 'backend',
-    title: 'Backend',
-    subtitle: 'APIs, data stores & distributed services',
+    title: 'Backend & AI Engineering',
+    subtitle: 'APIs, microservices, persistence & Spring AI',
     skills: [
-      { name: 'Node.js', icon: 'server' },
-      { name: 'FastAPI', icon: 'rocket' },
-      { name: 'Express / Fastify', icon: 'layers' },
-      { name: 'PostgreSQL', icon: 'database' },
-      { name: 'Redis', icon: 'gauge' },
-      { name: 'REST & WebSockets', icon: 'network' },
+      { name: 'Spring Boot', icon: 'server' },
+      { name: 'Microservices & OpenFeign', icon: 'network' },
+      { name: 'Spring Data JPA & Hibernate', icon: 'layers' },
+      { name: 'Spring AI (RAG & LLMs)', icon: 'sparkles' },
+      { name: 'RESTful APIs & Gateway', icon: 'globe' },
+      { name: 'Node.js', icon: 'rocket' },
+    ],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    subtitle: 'Modern responsive web interfaces',
+    skills: [
+      { name: 'React', icon: 'atom' },
+      { name: 'Vite', icon: 'zap' },
+      { name: 'Tailwind CSS', icon: 'palette' },
+      { name: 'HTML5', icon: 'code' },
+      { name: 'CSS3', icon: 'layout' },
+      { name: 'Responsive Design', icon: 'globe' },
     ],
   },
   {
     id: 'cloud',
     title: 'Cloud / DevOps',
-    subtitle: 'Containers, orchestration & CI/CD',
+    subtitle: 'Cloud platforms, containers & CI/CD',
     skills: [
+      { name: 'AWS (EC2)', icon: 'cloud' },
+      { name: 'Microsoft Azure', icon: 'cloud' },
       { name: 'Docker', icon: 'box' },
       { name: 'Kubernetes', icon: 'boxes' },
-      { name: 'AWS (EC2, S3, ECS)', icon: 'cloud' },
       { name: 'GitHub Actions', icon: 'workflow' },
-      { name: 'Terraform', icon: 'blocks' },
-      { name: 'Nginx', icon: 'shield' },
+      { name: 'Linux', icon: 'terminal' },
     ],
   },
   {
     id: 'tools',
-    title: 'Tools',
-    subtitle: 'Observability, testing & daily workflow',
+    title: 'Databases & Tools',
+    subtitle: 'Data stores, vector search & dev workflow',
     skills: [
-      { name: 'Git & GitHub', icon: 'git' },
-      { name: 'Linux', icon: 'terminal' },
-      { name: 'Prometheus & Grafana', icon: 'activity' },
+      { name: 'MySQL', icon: 'database' },
+      { name: 'PostgreSQL & pgvector', icon: 'database' },
+      { name: 'SQL Server', icon: 'server' },
+      { name: 'Maven', icon: 'blocks' },
       { name: 'Postman', icon: 'send' },
-      { name: 'VS Code', icon: 'code' },
-      { name: 'Jest & Pytest', icon: 'check' },
+      { name: 'Git & GitHub', icon: 'git' },
+      { name: 'Ollama (Local LLMs)', icon: 'cpu' },
     ],
   },
 ];
 
-/** Internships, hackathons, certifications, and awards */
-export const experiences = [
+/**
+ * Section 1: Internships
+ * Add completed or upcoming internship entries here.
+ */
+export const internships = [];
+
+/**
+ * Section 2: Hackathons
+ * Hackathon participation, leadership, and team engineering entries.
+ */
+export const hackathons = [
   {
-    id: 'finstack-intern',
-    type: 'Internship',
-    title: 'Software Engineering Intern — Cloud & Backend',
-    organization: 'FinStack Systems',
-    location: 'Bengaluru, India',
-    period: 'May 2026 – Jul 2026',
+    id: 'sih-26101',
+    title: 'Smart India Hackathon (SIH26101) — Internal Round',
+    organization: 'K L University (KLEF)',
+    role: 'Backend Developer (6-Member Team)',
+    period: 'SIH26101',
     highlights: [
-      'Architected an idempotent webhook ingestion pipeline in Go and Redis, processing 250k+ daily events with zero duplicate ledger writes.',
-      'Reduced Docker image sizes by 62% using multi-stage Alpine builds and automated staging rollouts via GitHub Actions.',
-      'Instrumented OpenTelemetry spans across 4 payment microservices, uncovering an N+1 SQL query that cut p95 checkout latency by 38%.',
+      'Engineered a backend-driven Skill Intelligence & Learning Platform handling learner profiles, skill tracking, and learning path workflows.',
+      'Designed modular Spring Boot controllers and layered Controller–Service–Repository APIs backed by PostgreSQL / MySQL.',
     ],
   },
   {
-    id: 'sih-finalist',
-    type: 'Hackathon',
-    title: 'Smart India Hackathon — National Finalist (Top 5)',
-    organization: 'Ministry of Education Innovation Cell',
-    location: 'National Level (36-Hour Finals)',
-    period: 'Dec 2025',
+    id: 'sih-25016',
+    title: 'Smart India Hackathon (SIH25016) — Internal Round',
+    organization: 'K L University • Problem Statement for Govt. of Punjab',
+    role: 'Team Lead & Backend Developer',
+    period: 'SIH25016',
     highlights: [
-      'Led a 6-member engineering team to build an offline-first telemetry & emergency routing web platform for rural transit grids.',
-      'Selected among top 5 teams out of 450+ institutional entries for clean system architecture and live edge-failover demo.',
+      'Led repository management and feature coordination for an Automated Student Attendance Monitoring & Analytics System.',
+      'Built Java and Spring Boot REST endpoints with a normalized MySQL schema for student, course, and administrative analytics workflows.',
     ],
   },
   {
-    id: 'campusorbit-intern',
-    type: 'Internship',
-    title: 'Full-Stack Developer Intern',
-    organization: 'CampusOrbit EdTech',
-    location: 'Remote',
-    period: 'May 2025 – Jul 2025',
+    id: 'constitution-hackathon',
+    title: 'College Civic-Tech Hackathon — Indian Constitution App',
+    organization: 'K L University (KLEF)',
+    role: 'Full-Stack & Backend Developer',
+    period: 'College Hackathon',
     highlights: [
-      'Rebuilt the student analytics dashboard in React, TypeScript, and Tailwind CSS, lifting Lighthouse Performance score from 64 to 97.',
-      'Implemented role-based JWT authentication and PostgreSQL materialized views powering course completion reports.',
+      'Built an interactive educational web application presenting structured constitutional articles, fundamental rights, and duties.',
+      'Integrated a responsive HTML5/CSS3 frontend with Spring Boot REST APIs and MySQL persistence.',
     ],
   },
+];
+
+/**
+ * Section 3: Certifications & Achievements
+ * Academic honors, certifications, and competitive programming milestones.
+ */
+export const certifications = [
   {
-    id: 'aws-ccp-cert',
-    type: 'Certification',
-    title: 'AWS Certified Cloud Practitioner (CLF-C02)',
-    organization: 'Amazon Web Services',
-    location: 'Credential Verified',
-    period: 'Feb 2025',
+    id: 'leetcode-200',
+    category: 'Competitive Coding',
+    title: '200+ Algorithmic Problems Solved (Java)',
+    issuer: 'LeetCode',
+    period: 'Ongoing',
     highlights: [
-      'Validated foundational proficiency in AWS compute, IAM least-privilege security, VPC networking, and cloud cost optimization.',
+      'Consistent DSA practice across Arrays, Strings, HashMaps, Trees, Heaps, Sliding Window, Two Pointers, Backtracking, and Dynamic Programming.',
     ],
-    credentialUrl: 'https://aws.amazon.com/certification/certified-cloud-practitioner/',
+    credentialUrl: 'https://leetcode.com/',
   },
   {
-    id: 'acm-chapter-award',
-    type: 'Award',
-    title: 'Best Technical Project & ACM Chapter Lead',
-    organization: 'VIT ACM Student Chapter',
-    location: 'Vellore, India',
-    period: '2024 – 2025',
+    id: 'codechef-2star',
+    category: 'Competitive Coding',
+    title: 'CodeChef 2-Star Competitive Programmer',
+    issuer: 'CodeChef',
+    period: 'Verified Rating',
     highlights: [
-      'Mentored 120+ freshmen across 6 hands-on Git, Docker, and React bootcamps.',
-      'Awarded 1st place at HackVortex 2024 among 90 teams for building an automated accessibility & contrast linter.',
+      'Evaluates constraints, edge cases, and time/space complexity optimization under timed contest environments.',
+    ],
+    credentialUrl: 'https://www.codechef.com/',
+  },
+  {
+    id: 'klef-specialization',
+    category: 'Academic Track',
+    title: 'Cloud Native Application Engineering & DevOps Specialization',
+    issuer: 'Koneru Lakshmaiah Education Foundation (KLEF)',
+    period: '2024 – 2028',
+    highlights: [
+      'Pursuing B.Tech. CSE with 9.38 / 10 CGPA and Honors in Embedded Systems & Edge Intelligence.',
     ],
   },
 ];
@@ -210,21 +238,22 @@ export const experiences = [
 /** Academic degrees and coursework */
 export const educationList = [
   {
-    degree: 'Bachelor of Technology (B.Tech.) in Computer Science & Engineering',
-    institution: 'Vellore Institute of Technology (VIT)',
-    location: 'Vellore, Tamil Nadu, India',
-    period: '2022 – 2026',
-    gpa: '9.14 / 10.0 CGPA',
-    honors: "Dean's Merit List (2023, 2024, 2025) • Technical Lead, ACM Student Chapter",
+    degree: 'Bachelor of Technology (B.Tech.) — Computer Science and Engineering',
+    institution: 'Koneru Lakshmaiah Education Foundation (KLEF / K L University)',
+    location: 'Andhra Pradesh, India',
+    period: '2024 – 2028',
+    gpa: '9.38 / 10 CGPA',
+    honors:
+      'Specialization: Cloud Native Application Engineering & DevOps • Honors: Embedded Systems & Edge Intelligence',
     coursework: [
-      'Data Structures & Algorithms',
-      'Operating Systems',
-      'Database Management Systems',
-      'Computer Networks',
-      'Distributed Systems',
-      'Cloud Computing & DevOps',
-      'Object-Oriented Design',
-      'Machine Learning Fundamentals',
+      'Data Structures & Algorithms (Java)',
+      'Object-Oriented Programming',
+      'Spring Boot & Microservices',
+      'Database Management Systems (MySQL & PostgreSQL)',
+      'Cloud Infrastructure (AWS & Azure)',
+      'Docker & Kubernetes Orchestration',
+      'CI/CD with GitHub Actions',
+      'Generative AI, Spring AI & RAG (pgvector)',
     ],
   },
 ];
