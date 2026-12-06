@@ -76,7 +76,7 @@ export function Navbar({ isDark, onToggleTheme }) {
           href="#hero"
           className="group flex items-center gap-2.5 rounded-lg py-1 pr-2 font-semibold text-slate-900 dark:text-slate-50"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-teal-500 font-mono text-sm font-bold text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <span className="flex h-9 min-w-9 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-teal-500 px-2 font-mono text-xs font-bold text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
             {profileData.initials}
           </span>
           <span className="text-sm font-bold tracking-tight sm:text-base">
