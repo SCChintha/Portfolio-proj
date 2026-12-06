@@ -55,7 +55,7 @@ export function Projects() {
         </div>
 
         {/* Project Cards Grid */}
-        <motion.div layout className="grid gap-7 md:grid-cols-2">
+        <motion.div layout className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
               <motion.article
