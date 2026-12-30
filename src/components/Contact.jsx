@@ -11,6 +11,7 @@ import {
   Send,
 } from 'lucide-react';
 import { profileData } from '../data/profile';
+import { supabase } from '../lib/supabase';
 import { SectionHeading } from './SectionHeading';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
@@ -19,6 +20,8 @@ const INITIAL_VALUES = {
   email: '',
   subject: '',
   message: '',
+  // Hidden honeypot field to catch basic bots
+  website: '',
 };
 
 export function Contact() {
@@ -32,12 +35,16 @@ export function Contact() {
     const nextErrors = {};
     if (data.name.trim().length < 2) {
       nextErrors.name = 'Please enter your name (at least 2 characters).';
+    } else if (data.name.trim().length > 120) {
+      nextErrors.name = 'Name must be 120 characters or fewer.';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
       nextErrors.email = 'Please enter a valid email address.';
     }
     if (data.message.trim().length < 10) {
       nextErrors.message = 'Please include a short message (at least 10 characters).';
+    } else if (data.message.trim().length > 4000) {
+      nextErrors.message = 'Message must be 4000 characters or fewer.';
     }
     return nextErrors;
   };
@@ -62,6 +69,14 @@ export function Contact() {
 
     setSubmitState('submitting');
 
+    // Silently discard automated bot submissions that populate the hidden field
+    if (values.website.trim()) {
+      await new Promise((resolve) => window.setTimeout(resolve, 250));
+      setSubmitState('success');
+      setValues(INITIAL_VALUES);
+      return;
+    }
+
     const { formspreeEndpoint, emailJs } = profileData.contact;
     const hasFormspree = Boolean(formspreeEndpoint && formspreeEndpoint.startsWith('https://'));
     const hasEmailJs = Boolean(
@@ -69,7 +84,24 @@ export function Contact() {
     );
 
     try {
-      if (hasFormspree) {
+      if (supabase) {
+        // NOTE: Do NOT chain .select() here — anon visitors only have INSERT permission on `messages`.
+        const { error: insertError } = await supabase.from('messages').insert([
+          {
+            name: values.name.trim(),
+            email: values.email.trim(),
+            subject: values.subject.trim().slice(0, 200),
+            message: values.message.trim(),
+          },
+        ]);
+        if (insertError) {
+          throw new Error(
+            insertError.message || 'Unable to send your message right now. Please try email directly.',
+          );
+        }
+        setSubmitState('success');
+        setValues(INITIAL_VALUES);
+      } else if (hasFormspree) {
         const res = await fetch(formspreeEndpoint, {
           method: 'POST',
           headers: {
@@ -253,6 +285,19 @@ export function Contact() {
               onSubmit={handleSubmit}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900/85"
             >
+              {/* Hidden honeypot field for spam bots */}
+              <div aria-hidden="true" className="hidden">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={values.website}
+                  onChange={(e) => setValues((v) => ({ ...v, website: e.target.value }))}
+                />
+              </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -408,7 +453,7 @@ export function Contact() {
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Powered by Formspree / EmailJS REST ready
+                  Delivered privately via Supabase
                 </p>
 
                 <button
