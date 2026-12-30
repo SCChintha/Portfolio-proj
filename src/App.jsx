@@ -9,6 +9,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
+import { usePortfolioData } from './hooks/usePortfolioData';
 
 function getInitialTheme() {
   if (typeof document === 'undefined') return true;
@@ -17,6 +18,16 @@ function getInitialTheme() {
 
 export function App() {
   const [isDark, setIsDark] = useState(getInitialTheme);
+  const {
+    projects,
+    certifications,
+    achievements,
+    skills,
+    loading,
+    error,
+    isConfigured,
+    refetch,
+  } = usePortfolioData();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -50,9 +61,28 @@ export function App() {
         <main id="main-content">
           <Hero />
           <About />
-          <Skills />
-          <Projects />
-          <Experience />
+          <Skills
+            skills={skills}
+            loading={loading}
+            error={error}
+            isConfigured={isConfigured}
+            onRetry={refetch}
+          />
+          <Projects
+            projects={projects}
+            loading={loading}
+            error={error}
+            isConfigured={isConfigured}
+            onRetry={refetch}
+          />
+          <Experience
+            certifications={certifications}
+            achievements={achievements}
+            loading={loading}
+            error={error}
+            isConfigured={isConfigured}
+            onRetry={refetch}
+          />
           <Education />
           <Contact />
         </main>

@@ -7,10 +7,44 @@ import {
   ExternalLink,
   Trophy,
 } from 'lucide-react';
-import { certifications, hackathons, internships } from '../data/profile';
+import { hackathons, internships } from '../data/profile';
+import { sanitizeUrl } from '../utils/safeUrl';
+import { DataNotice } from './DataNotice';
+import { DynamicIcon } from './DynamicIcon';
 import { SectionHeading } from './SectionHeading';
 
-export function Experience() {
+function CardsSkeleton({ label }) {
+  return (
+    <div aria-label={label} aria-busy="true" className="grid gap-5 md:grid-cols-3">
+      {[0, 1, 2].map((idx) => (
+        <div
+          key={idx}
+          className="animate-pulse rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/80"
+        >
+          <div className="mb-3 flex items-center justify-between">
+            <div className="h-6 w-24 rounded-full bg-slate-200 dark:bg-slate-800" />
+            <div className="h-4 w-16 rounded bg-slate-200/80 dark:bg-slate-800/80" />
+          </div>
+          <div className="h-5 w-4/5 rounded bg-slate-200 dark:bg-slate-800" />
+          <div className="mt-2 h-3.5 w-1/2 rounded bg-slate-200/80 dark:bg-slate-800/80" />
+          <div className="mt-3 space-y-1.5">
+            <div className="h-3 w-full rounded bg-slate-100 dark:bg-slate-800/70" />
+            <div className="h-3 w-5/6 rounded bg-slate-100 dark:bg-slate-800/70" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Experience({
+  certifications = [],
+  achievements = [],
+  loading = false,
+  error = '',
+  isConfigured = true,
+  onRetry,
+}) {
   return (
     <section
       id="experience"
@@ -21,9 +55,9 @@ export function Experience() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <SectionHeading
             id="experience-heading"
-            eyebrow="04 // Experience & Achievements"
-            title="Internships, hackathons & certifications"
-            subtitle="Organized section-wise across industry readiness, hackathon engineering, and verified milestones."
+            eyebrow="04 // Experience & Credentials"
+            title="Internships, hackathons, certifications & achievements"
+            subtitle="Organized section-wise — Certifications and Achievements sync live from Supabase."
           />
 
           {/* Quick Subsection Anchors */}
@@ -47,7 +81,14 @@ export function Experience() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-400 hover:text-amber-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-amber-500/50 dark:hover:text-amber-300"
             >
               <BadgeCheck className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-              Certifications &amp; Achievements
+              Certifications
+            </a>
+            <a
+              href="#achievements"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-purple-400 hover:text-purple-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-purple-500/50 dark:hover:text-purple-300"
+            >
+              <Award className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" aria-hidden="true" />
+              Achievements
             </a>
           </nav>
         </div>
@@ -238,7 +279,7 @@ export function Experience() {
             </div>
           </div>
 
-          {/* Subsection 3: Certifications & Achievements */}
+          {/* Subsection 3: Certifications (LIVE from Supabase) */}
           <div id="certifications" aria-labelledby="certifications-heading" className="scroll-mt-24">
             <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
@@ -250,74 +291,218 @@ export function Experience() {
                     id="certifications-heading"
                     className="text-xl font-bold text-slate-900 dark:text-slate-50"
                   >
-                    Certifications &amp; Achievements
+                    Certifications
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
-                    Competitive programming milestones, academic track &amp; credentials
+                    Verified credentials synced live from Supabase
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-xs font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
-                {certifications.length} Highlights
-              </span>
+              {!loading && isConfigured && !error && (
+                <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-xs font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
+                  {certifications.length} {certifications.length === 1 ? 'Credential' : 'Credentials'}
+                </span>
+              )}
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
-              {certifications.map((cert, idx) => (
-                <motion.article
-                  key={cert.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.35, delay: idx * 0.05 }}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-amber-400/70 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-amber-500/45"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
-                        <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                        {cert.category}
-                      </span>
-                      <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
-                        {cert.period}
-                      </span>
-                    </div>
+            {loading ? (
+              <CardsSkeleton label="Loading certifications" />
+            ) : !isConfigured ? (
+              <DataNotice
+                variant="setup"
+                title="Connect Supabase to display live certifications"
+                message="Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, run supabase/schema.sql, then add certifications from /admin."
+              />
+            ) : error ? (
+              <DataNotice
+                variant="error"
+                title="Could not load certifications"
+                message={error}
+                onRetry={onRetry}
+              />
+            ) : certifications.length === 0 ? (
+              <DataNotice
+                variant="empty"
+                title="No certifications added yet"
+                message="Open the Admin Panel (/admin) and add your first certification — it will appear here instantly on refresh."
+              />
+            ) : (
+              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {certifications.map((cert, idx) => {
+                  const safeImage = sanitizeUrl(cert.imageUrl);
+                  const safeCredential = sanitizeUrl(cert.credentialUrl);
 
-                    <h4 className="mt-3 text-base font-bold text-slate-900 dark:text-slate-50">
-                      {cert.title}
-                    </h4>
-                    <p className="mt-1 text-xs font-semibold text-indigo-700 dark:text-teal-300">
-                      {cert.issuer}
-                    </p>
+                  return (
+                    <motion.article
+                      key={cert.id}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.35, delay: idx * 0.05 }}
+                      className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:border-amber-400/70 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-amber-500/45"
+                    >
+                      {safeImage && (
+                        <div className="overflow-hidden border-b border-slate-100 bg-slate-950 dark:border-slate-800">
+                          <img
+                            src={safeImage}
+                            alt={`${cert.title} certificate preview`}
+                            loading="lazy"
+                            className="aspect-[16/9] h-auto w-full object-cover"
+                          />
+                        </div>
+                      )}
 
-                    <ul className="mt-3 space-y-1.5">
-                      {cert.highlights.map((point) => (
-                        <li
-                          key={point}
-                          className="text-xs leading-relaxed text-slate-600 dark:text-slate-300"
-                        >
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                      <div className="flex flex-1 flex-col justify-between p-5">
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
+                              <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                              {cert.category || 'Certification'}
+                            </span>
+                            {cert.date && (
+                              <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                                {cert.date}
+                              </span>
+                            )}
+                          </div>
 
-                  {cert.credentialUrl && (
-                    <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
-                      <a
-                        href={cert.credentialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline dark:text-teal-300"
-                      >
-                        View Profile
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    </div>
-                  )}
-                </motion.article>
-              ))}
+                          <h4 className="mt-3 text-base font-bold text-slate-900 dark:text-slate-50">
+                            {cert.title}
+                          </h4>
+                          <p className="mt-1 text-xs font-semibold text-indigo-700 dark:text-teal-300">
+                            {cert.issuer}
+                          </p>
+                        </div>
+
+                        {safeCredential && (
+                          <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
+                            <a
+                              href={safeCredential}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline dark:text-teal-300"
+                            >
+                              Verify Credential
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    </motion.article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Subsection 4: Achievements (LIVE from Supabase) */}
+          <div id="achievements" aria-labelledby="achievements-heading" className="scroll-mt-24">
+            <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300">
+                  <Award className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3
+                    id="achievements-heading"
+                    className="text-xl font-bold text-slate-900 dark:text-slate-50"
+                  >
+                    Achievements
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                    Competitive programming milestones &amp; academic honors
+                  </p>
+                </div>
+              </div>
+              {!loading && isConfigured && !error && (
+                <span className="rounded-full border border-purple-200 bg-purple-50 px-3 py-1 font-mono text-xs font-semibold text-purple-800 dark:border-purple-500/30 dark:bg-purple-500/15 dark:text-purple-300">
+                  {achievements.length} {achievements.length === 1 ? 'Highlight' : 'Highlights'}
+                </span>
+              )}
             </div>
+
+            {loading ? (
+              <CardsSkeleton label="Loading achievements" />
+            ) : !isConfigured ? (
+              <DataNotice
+                variant="setup"
+                title="Connect Supabase to display live achievements"
+                message="Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then run supabase/schema.sql to seed your achievements."
+              />
+            ) : error ? (
+              <DataNotice
+                variant="error"
+                title="Could not load achievements"
+                message={error}
+                onRetry={onRetry}
+              />
+            ) : achievements.length === 0 ? (
+              <DataNotice
+                variant="empty"
+                title="No achievements added yet"
+                message="Open the Admin Panel (/admin) under the Achievements tab to publish milestones."
+              />
+            ) : (
+              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {achievements.map((item, idx) => {
+                  const safeLink = sanitizeUrl(item.credentialUrl);
+
+                  return (
+                    <motion.article
+                      key={item.id}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.35, delay: idx * 0.05 }}
+                      className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-purple-400/70 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-purple-500/45"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 dark:bg-purple-500/15">
+                            <DynamicIcon
+                              name={item.icon || 'trophy'}
+                              className="h-4 w-4 text-purple-700 dark:text-purple-300"
+                            />
+                          </span>
+                          {item.date && (
+                            <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                              {item.date}
+                            </span>
+                          )}
+                        </div>
+
+                        <h4 className="mt-3 text-base font-bold text-slate-900 dark:text-slate-50">
+                          {item.title}
+                        </h4>
+                        <p className="mt-1 text-xs font-semibold text-indigo-700 dark:text-teal-300">
+                          {item.organization}
+                        </p>
+
+                        {item.description && (
+                          <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+
+                      {safeLink && (
+                        <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
+                          <a
+                            href={safeLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline dark:text-teal-300"
+                          >
+                            View Profile
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
+                    </motion.article>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       </div>

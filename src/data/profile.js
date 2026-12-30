@@ -1,8 +1,8 @@
 /**
- * Portfolio Profile, Skills, Experience (Internships / Hackathons / Certifications) & Education Data
- * ---------------------------------------------------------------------------------------------------
- * Update your personal info, social links, resume path, skills,
- * sectioned experience entries, and academic details in this file.
+ * Static Portfolio Profile, Internships, Hackathons & Education Data
+ * ------------------------------------------------------------------
+ * Note: Projects, Certifications, Achievements, and Skills are fetched
+ * LIVE from Supabase and managed via the private Admin Panel (`/admin`).
  */
 
 /** Personal details, bio, highlights, and contact integration config */
@@ -29,7 +29,7 @@ export const profileData = {
   resumeUrl: 'resume.pdf',
   avatarUrl: 'images/avatar.svg',
   avatarAlt: 'Illustrated developer portrait of Chintha Sai Charan, Computer Science undergraduate',
-  availability: "B.Tech. CSE (2024–2028) • Open to Backend & Cloud SWE Internships",
+  availability: 'B.Tech. CSE (2024–2028) • Open to Backend & Cloud SWE Internships',
   heroSpec: {
     degree: "B.Tech. CSE '28 (KLEF)",
     cgpa: '9.38 / 10',
@@ -80,76 +80,6 @@ export const profileData = {
   },
 };
 
-/** Skills grouped into 5 clear categories */
-export const skillCategories = [
-  {
-    id: 'languages',
-    title: 'Languages',
-    subtitle: 'Core programming & query languages',
-    skills: [
-      { name: 'Java (Primary)', icon: 'coffee' },
-      { name: 'C', icon: 'binary' },
-      { name: 'Python', icon: 'cpu' },
-      { name: 'JavaScript', icon: 'terminal' },
-      { name: 'SQL', icon: 'database' },
-      { name: 'HTML5 & CSS3', icon: 'layout' },
-    ],
-  },
-  {
-    id: 'backend',
-    title: 'Backend & AI Engineering',
-    subtitle: 'APIs, microservices, persistence & Spring AI',
-    skills: [
-      { name: 'Spring Boot', icon: 'server' },
-      { name: 'Microservices & OpenFeign', icon: 'network' },
-      { name: 'Spring Data JPA & Hibernate', icon: 'layers' },
-      { name: 'Spring AI (RAG & LLMs)', icon: 'sparkles' },
-      { name: 'RESTful APIs & Gateway', icon: 'globe' },
-      { name: 'Node.js', icon: 'rocket' },
-    ],
-  },
-  {
-    id: 'frontend',
-    title: 'Frontend',
-    subtitle: 'Modern responsive web interfaces',
-    skills: [
-      { name: 'React', icon: 'atom' },
-      { name: 'Vite', icon: 'zap' },
-      { name: 'Tailwind CSS', icon: 'palette' },
-      { name: 'HTML5', icon: 'code' },
-      { name: 'CSS3', icon: 'layout' },
-      { name: 'Responsive Design', icon: 'globe' },
-    ],
-  },
-  {
-    id: 'cloud',
-    title: 'Cloud / DevOps',
-    subtitle: 'Cloud platforms, containers & CI/CD',
-    skills: [
-      { name: 'AWS (EC2)', icon: 'cloud' },
-      { name: 'Microsoft Azure', icon: 'cloud' },
-      { name: 'Docker', icon: 'box' },
-      { name: 'Kubernetes', icon: 'boxes' },
-      { name: 'GitHub Actions', icon: 'workflow' },
-      { name: 'Linux', icon: 'terminal' },
-    ],
-  },
-  {
-    id: 'tools',
-    title: 'Databases & Tools',
-    subtitle: 'Data stores, vector search & dev workflow',
-    skills: [
-      { name: 'MySQL', icon: 'database' },
-      { name: 'PostgreSQL & pgvector', icon: 'database' },
-      { name: 'SQL Server', icon: 'server' },
-      { name: 'Maven', icon: 'blocks' },
-      { name: 'Postman', icon: 'send' },
-      { name: 'Git & GitHub', icon: 'git' },
-      { name: 'Ollama (Local LLMs)', icon: 'cpu' },
-    ],
-  },
-];
-
 /**
  * Section 1: Internships
  * Add completed or upcoming internship entries here.
@@ -192,45 +122,6 @@ export const hackathons = [
     highlights: [
       'Built an interactive educational web application presenting structured constitutional articles, fundamental rights, and duties.',
       'Integrated a responsive HTML5/CSS3 frontend with Spring Boot REST APIs and MySQL persistence.',
-    ],
-  },
-];
-
-/**
- * Section 3: Certifications & Achievements
- * Academic honors, certifications, and competitive programming milestones.
- */
-export const certifications = [
-  {
-    id: 'leetcode-200',
-    category: 'Competitive Coding',
-    title: '200+ Algorithmic Problems Solved (Java)',
-    issuer: 'LeetCode',
-    period: 'Ongoing',
-    highlights: [
-      'Consistent DSA practice across Arrays, Strings, HashMaps, Trees, Heaps, Sliding Window, Two Pointers, Backtracking, and Dynamic Programming.',
-    ],
-    credentialUrl: 'https://leetcode.com/',
-  },
-  {
-    id: 'codechef-2star',
-    category: 'Competitive Coding',
-    title: 'CodeChef 2-Star Competitive Programmer',
-    issuer: 'CodeChef',
-    period: 'Verified Rating',
-    highlights: [
-      'Evaluates constraints, edge cases, and time/space complexity optimization under timed contest environments.',
-    ],
-    credentialUrl: 'https://www.codechef.com/',
-  },
-  {
-    id: 'klef-specialization',
-    category: 'Academic Track',
-    title: 'Cloud Native Application Engineering & DevOps Specialization',
-    issuer: 'Koneru Lakshmaiah Education Foundation (KLEF)',
-    period: '2024 – 2028',
-    highlights: [
-      'Pursuing B.Tech. CSE with 9.38 / 10 CGPA and Honors in Embedded Systems & Edge Intelligence.',
     ],
   },
 ];
