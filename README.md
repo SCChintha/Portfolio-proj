@@ -1,16 +1,12 @@
-# Computer Science Student Portfolio
+# Chintha Sai Charan — Portfolio + Private Admin Panel (Supabase)
 
-A fast, responsive, accessible single-page portfolio built with **React**, **JavaScript**, **Vite**, **Tailwind CSS v4**, and **Framer Motion**.
+A fast, responsive, accessible portfolio built with **React**, **JavaScript**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, and **Supabase** (live database + Auth + Row Level Security).
 
-## Features
+## Architecture
 
-- Sticky navigation bar with active-section scroll spy, dark/light mode toggle (`localStorage` persisted), and mobile drawer
-- Hero section with subtle animated gradient grid, typing role loop (respecting `prefers-reduced-motion`), Resume PDF download, and social links
-- Categorized skills (`Languages`, `Frontend`, `Backend`, `Cloud / DevOps`, `Tools`)
-- Filterable project grid (`All`, `Web`, `Backend`, `DevOps`, `AI/ML`) with full case-study modals (Problem, Solution, Features, Architecture, Outcome)
-- Experience timeline (internships, hackathons, certifications, awards) & Education card
-- Contact form ready for **Formspree** or **EmailJS** (with client-side validation + copy-to-clipboard email)
-- SEO meta tags, Open Graph & Twitter card preview, SVG favicon, and self-hosted Inter & JetBrains Mono fonts
+- **Public Portfolio (`/`)** — Fetches **Projects**, **Certifications**, **Achievements**, and **Skills** live from Supabase with loading skeletons and zero hardcoded data for those sections.
+- **Private Admin Panel (`/admin` or `/admin.html`)** — Separate Vite entry point protected by **Supabase Auth** (owner email only) and PostgreSQL **Row Level Security (RLS)**. Includes full Add / Edit / Delete CRUD tabs for **Certifications**, **Achievements**, **Projects**, and **Skills**.
+- **Footer Link** — Small **Admin Login** link in the footer only (not in the main navbar).
 
 ## Local Setup
 
@@ -18,35 +14,57 @@ A fast, responsive, accessible single-page portfolio built with **React**, **Jav
 # 1. Install dependencies
 npm install
 
-# 2. Start development server
+# 2. Copy env template and fill in your Supabase URL + ANON key (never commit .env)
+cp .env.example .env
+
+# 3. Start development server
+#    Public: http://localhost:5173/
+#    Admin:  http://localhost:5173/admin
 npm run dev
 
-# 3. Build production bundle
+# 4. Build production bundle (builds both index.html and admin.html)
 npm run build
-
-# 4. Preview production build locally
-npm run preview
 ```
 
-## Editing Your Content
+## Supabase Setup (Free Tier)
 
-- **Profile, Links, Skills, Experience & Education**: Edit `src/data/profile.js`.
-  - Update `name`, `role`, `heroIntro`, `location`, `email`, `githubUrl`, and `linkedinUrl`.
-  - To wire up the contact form with **Formspree**, paste your form endpoint into `contact.formspreeEndpoint` (e.g., `https://formspree.io/f/your-id`). Alternatively, fill `contact.emailJs` (`serviceId`, `templateId`, `publicKey`).
-- **Projects**: Edit `src/data/projects.js` and add project objects to the `projects` array. Place project thumbnails in `public/images/projects/`.
-- **Profile Photo**: Replace `public/images/avatar.svg` with your own photo (e.g., `public/images/profile.jpg`) and update `avatarUrl` in `src/data/profile.js`.
-- **Resume PDF**: Replace `public/resume.pdf` with your actual resume PDF (keeping the same filename) or update `resumeUrl` in `src/data/profile.js`.
-- **SEO / Page Title**: Update `<title>` and `<meta>` tags in `index.html`.
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor → New query**, paste the full contents of [supabase/schema.sql](supabase/schema.sql), and click **Run**.
+   - Creates `certifications`, `achievements`, `projects`, and `skills` tables with indexes and `updated_at` triggers.
+   - Enables **Row Level Security (RLS)** so public users can only `SELECT` and only your verified admin email can `INSERT` / `UPDATE` / `DELETE`.
+   - Seeds your existing 3 projects, 3 achievements, and 31 skills idempotently.
+3. Open **Authentication → Sign In / Providers → Email** and **turn off "Enable Sign Ups"** (or disable new user sign-ups).
+4. Open **Authentication → Users → Add user → Create new user**:
+   - Email: `saicharan.chintha2889@gmail.com`
+   - Password: choose a strong password
+   - Check **Auto Confirm User**
+5. Open **Project Settings → API** and copy:
+   - **Project URL** → `VITE_SUPABASE_URL`
+   - **`anon` `public` key** → `VITE_SUPABASE_ANON_KEY`
+   - *(NEVER copy or commit the `service_role` key!)*
 
 ## Deployment
 
-### Vercel
-1. Push this repository to GitHub.
-2. Go to [vercel.com/new](https://vercel.com/new) and import your repository.
-3. Vercel automatically detects Vite via `vercel.json` (`npm run build`, output directory `dist`).
-4. Click **Deploy**.
+### Vercel (Recommended)
+1. In Vercel → **Project Settings → Environment Variables**, add:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+   - `VITE_ADMIN_EMAIL` (`saicharan.chintha2889@gmail.com`)
+2. Push to `main` (or trigger a **Redeploy**). `vercel.json` rewrites `/admin` and `/admin/` cleanly to `/admin.html`.
+   - Public: `https://saicharan.vercel.app`
+   - Admin: `https://saicharan.vercel.app/admin`
+
+### Netlify
+- `public/_redirects` automatically rewrites `/admin` and `/admin/` to `/admin.html`.
+- Add the same 3 environment variables under **Site settings → Environment variables**.
 
 ### GitHub Pages
-1. Push your code to the `main` branch on GitHub.
-2. In your GitHub repository, open **Settings → Pages → Build and deployment**, and set **Source** to **GitHub Actions**.
-3. The included workflow `.github/workflows/deploy.yml` automatically sets `VITE_BASE_PATH` and deploys `dist/` on every push to `main`.
+- Add the same 3 values under **Repository Settings → Secrets and variables → Actions**.
+- `.github/workflows/deploy.yml` injects them at build time automatically.
+- Admin URL on GitHub Pages: `https://scchintha.github.io/Portfolio-proj/admin.html`.
+
+## Editing Static Sections
+
+- **Bio, Resume PDF, Contact Form (Formspree / EmailJS), Internships, Hackathons, Education**: edit `src/data/profile.js`.
+- **Resume PDF**: replace `public/resume.pdf`.
+- **SEO / Open Graph**: update `index.html` and `public/og-image.png`.
