@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel — Chintha Sai Charan Portfolio</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#090d16" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Prevent theme flash before React hydrates -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var isDark = saved ? saved === 'dark' : true;
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-[#090d16] dark:text-slate-50">
+    <div id="admin-root"></div>
+    <script type="module" src="/src/admin/main.jsx"></script>
+  </body>
+</html>

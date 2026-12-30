@@ -1,5 +1,6 @@
-import { ArrowUp, Mail } from 'lucide-react';
+import { ArrowUp, Lock, Mail } from 'lucide-react';
 import { profileData } from '../data/profile';
+import { resolveAssetPath } from '../utils/assets';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 export function Footer() {
@@ -12,9 +13,19 @@ export function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-[#090d16]">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
-        <p className="text-center text-xs text-slate-600 sm:text-left dark:text-slate-400">
-          &copy; {currentYear} {profileData.name}. Built with React, JavaScript &amp; Tailwind CSS.
-        </p>
+        <div className="flex flex-col items-center gap-1.5 sm:items-start">
+          <p className="text-center text-xs text-slate-600 sm:text-left dark:text-slate-400">
+            &copy; {currentYear} {profileData.name}. Built with React, JavaScript &amp; Tailwind CSS.
+          </p>
+          {/* Subtle Admin Login link in footer (intentionally omitted from main navbar) */}
+          <a
+            href={resolveAssetPath('admin.html')}
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-teal-400"
+          >
+            <Lock className="h-3 w-3" aria-hidden="true" />
+            Admin Login
+          </a>
+        </div>
 
         <div className="flex items-center gap-3">
           <a
