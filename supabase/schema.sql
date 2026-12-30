@@ -442,6 +442,57 @@ where not exists (
 );
 
 -- =============================================================================
+-- 3B. CONTACT MESSAGES TABLE (Public INSERT only; Admin SELECT/UPDATE/DELETE)
+-- =============================================================================
+
+create table if not exists public.messages (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(trim(name)) between 2 and 120),
+  email text not null check (
+    char_length(trim(email)) between 5 and 254
+    and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+  ),
+  subject text not null default '' check (char_length(subject) <= 200),
+  message text not null check (char_length(trim(message)) between 10 and 4000),
+  is_read boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_messages_created_at on public.messages (created_at desc);
+
+alter table public.messages enable row level security;
+
+revoke all on public.messages from anon, authenticated;
+grant insert (name, email, subject, message) on public.messages to anon, authenticated;
+grant select, update, delete on public.messages to authenticated;
+
+drop policy if exists "Public insert messages" on public.messages;
+drop policy if exists "Admin read messages"    on public.messages;
+drop policy if exists "Admin update messages"  on public.messages;
+drop policy if exists "Admin delete messages"  on public.messages;
+
+create policy "Public insert messages"
+  on public.messages for insert
+  to anon, authenticated
+  with check (is_read = false);
+
+create policy "Admin read messages"
+  on public.messages for select
+  to authenticated
+  using (public.is_admin());
+
+create policy "Admin update messages"
+  on public.messages for update
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+create policy "Admin delete messages"
+  on public.messages for delete
+  to authenticated
+  using (public.is_admin());
+
+-- =============================================================================
 -- 4. QUICK VERIFICATION (check counts after running)
 -- =============================================================================
 select 'projects'       as table_name, count(*) as rows from public.projects
@@ -450,4 +501,6 @@ select 'achievements',  count(*) from public.achievements
 union all
 select 'certifications',count(*) from public.certifications
 union all
-select 'skills',        count(*) from public.skills;
+select 'skills',        count(*) from public.skills
+union all
+select 'messages',      count(*) from public.messages;
