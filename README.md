@@ -5,7 +5,7 @@ A fast, responsive, accessible portfolio built with **React**, **JavaScript**, *
 ## Architecture
 
 - **Public Portfolio (`/`)** — Fetches **Projects**, **Certifications**, **Achievements**, and **Skills** live from Supabase with loading skeletons and zero hardcoded data for those sections.
-- **Private Admin Panel (`/admin` or `/admin.html`)** — Separate Vite entry point protected by **Supabase Auth** (owner email only) and PostgreSQL **Row Level Security (RLS)**. Includes full Add / Edit / Delete CRUD tabs for **Certifications**, **Achievements**, **Projects**, and **Skills**.
+- **Private Admin Panel (`/admin` or `/admin.html`)** — Separate Vite entry point protected by **Supabase Auth** (owner email only) and PostgreSQL **Row Level Security (RLS)**. Includes full Add / Edit / Delete CRUD tabs for **Certifications**, **Achievements**, **Projects**, **Skills**, plus a private **Messages** inbox tab.
 - **Footer Link** — Small **Admin Login** link in the footer only (not in the main navbar).
 
 ## Local Setup
