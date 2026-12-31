@@ -1,11 +1,18 @@
-import { ArrowUp, Lock, Mail } from 'lucide-react';
+import { ArrowUp, Lock, Mail, Phone } from 'lucide-react';
 import { profileData as defaultProfileData } from '../data/profile';
 import { resolveAssetPath } from '../utils/assets';
-import { GitHubIcon, LinkedInIcon } from './SocialIcons';
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from './SocialIcons';
 
 export function Footer({ profile }) {
   const profileData = profile || defaultProfileData;
   const currentYear = new Date().getFullYear();
+
+  const rawPhone = (profileData.phone || '+919666464284').replace(/[^\d+]/g, '');
+  const waDigits = rawPhone.replace(/\D/g, '');
+  const callHref = `tel:${rawPhone}`;
+  const whatsappHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+    `Hi ${profileData.name}, I visited your portfolio and would like to connect!`,
+  )}`;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -53,6 +60,22 @@ export function Footer({ profile }) {
             className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            className="rounded-lg p-2 text-emerald-700 transition-colors hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-500/15"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+          </a>
+          <a
+            href={callHref}
+            aria-label="Call"
+            className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
 
           <span className="h-4 w-px bg-slate-200 dark:bg-slate-800" aria-hidden="true" />

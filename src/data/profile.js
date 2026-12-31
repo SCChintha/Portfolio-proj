@@ -21,6 +21,8 @@ export const profileData = {
     'Engineering scalable backend systems, solving complex algorithmic problems, and building intelligent applications with Java, Spring Boot, Microservices, and Cloud-Native DevOps.',
   location: 'Andhra Pradesh, India (KLEF)',
   email: 'saicharan.chintha2889@gmail.com',
+  phone: '+919666464284',
+  phoneDisplay: '+91 96664 64284',
   githubUrl: 'https://github.com/SCChintha',
   linkedinUrl: 'https://www.linkedin.com/in/saicharanchintha2889/',
   leetcodeUrl: 'https://leetcode.com/',
