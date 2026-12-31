@@ -13,10 +13,10 @@ import { supabase } from '../lib/supabase';
 import { sanitizeUrl } from '../utils/safeUrl';
 
 const INPUT_CLASS =
-  'w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-teal-400 dark:focus:bg-slate-950';
+  'w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-sm text-[#18181B] placeholder-[#71717A] transition-colors duration-200 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-[#2E2925] dark:bg-[#141210] dark:text-[#F5F1EA] dark:placeholder-[#78716C] dark:focus:border-[#F59E0B] dark:focus:bg-[#1C1917]';
 
 const LABEL_CLASS =
-  'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300';
+  'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#18181B] dark:text-[#D6D3D1]';
 
 const STORAGE_BUCKET = 'portfolio-assets';
 
@@ -221,7 +221,7 @@ export function ProfileEditor({ onSaved }) {
 
   if (loading) {
     return (
-      <div className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70" />
+      <div className="h-72 animate-pulse rounded-2xl border border-[#E7E5E4] bg-white dark:border-[#2E2925] dark:bg-[#1C1917]" />
     );
   }
 
@@ -233,7 +233,7 @@ export function ProfileEditor({ onSaved }) {
       {tableMissing && (
         <div
           role="alert"
-          className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 p-5 text-xs leading-relaxed text-amber-950 dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-200"
+          className="rounded-2xl border border-dashed border-[#D97706]/50 bg-[#FEF3C7] p-5 text-xs leading-relaxed text-[#78350F] dark:border-[#F59E0B]/35 dark:bg-[#D97706]/15 dark:text-[#FCD34D]"
         >
           <strong>Run <code className="font-mono">supabase/upgrade_v2.sql</code> first</strong> to create the{' '}
           <code className="font-mono">site_profile</code> table and{' '}
@@ -244,7 +244,7 @@ export function ProfileEditor({ onSaved }) {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-900 dark:border-rose-500/35 dark:bg-rose-500/10 dark:text-rose-200"
+          className="flex items-start gap-2.5 rounded-2xl border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-3 text-xs text-[#B91C1C] dark:border-[#F87171]/35 dark:bg-[#7F1D1D]/20 dark:text-[#FCA5A5]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
@@ -253,19 +253,19 @@ export function ProfileEditor({ onSaved }) {
 
       {/* Photo & Resume Uploads */}
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
-          <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-50">
-            <ImageIcon className="h-4 w-4 text-indigo-600 dark:text-teal-400" aria-hidden="true" />
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-xs dark:border-[#2E2925] dark:bg-[#1C1917]">
+          <h3 className="font-sans mb-3 flex items-center gap-2 text-sm font-bold text-[#18181B] dark:text-[#F5F1EA]">
+            <ImageIcon className="h-4 w-4 text-[#D97706] dark:text-[#F59E0B]" aria-hidden="true" />
             Profile Photo
           </h3>
           <div className="flex items-center gap-4">
-            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 dark:border-slate-700">
+            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#E7E5E4] bg-[#F5F1EA] dark:border-[#2E2925] dark:bg-[#24201C]">
               {avatarPreview && (
                 <img src={avatarPreview} alt="Profile preview" className="h-full w-full object-cover" />
               )}
             </div>
             <div className="min-w-0 flex-1 space-y-2">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-500">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#D97706] px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#B45309]">
                 {uploadingPhoto ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                 ) : (
@@ -293,7 +293,7 @@ export function ProfileEditor({ onSaved }) {
                   }}
                 />
               </label>
-              <p className="text-[11px] text-slate-600 dark:text-slate-400">
+              <p className="text-[11px] text-[#71717A] dark:text-[#A8A29E]">
                 PNG, JPG, WebP or SVG (max 5 MB). Remember to click <strong>Save &amp; Publish</strong>.
               </p>
             </div>
@@ -308,13 +308,13 @@ export function ProfileEditor({ onSaved }) {
           />
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
-          <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-50">
-            <FileText className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-xs dark:border-[#2E2925] dark:bg-[#1C1917]">
+          <h3 className="font-sans mb-3 flex items-center gap-2 text-sm font-bold text-[#18181B] dark:text-[#F5F1EA]">
+            <FileText className="h-4 w-4 text-[#18181B] dark:text-[#F5F1EA]" aria-hidden="true" />
             Resume PDF
           </h3>
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-500">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#18181B] px-3.5 py-2 text-xs font-semibold text-[#FAF9F6] transition-colors duration-200 hover:bg-[#27272A] dark:bg-[#D97706] dark:text-white dark:hover:bg-[#B45309]">
               {uploadingResume ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               ) : (
@@ -348,14 +348,14 @@ export function ProfileEditor({ onSaved }) {
                 href={resumePreview}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 Open Current PDF
               </a>
             )}
           </div>
-          <p className="mt-2 text-[11px] text-slate-600 dark:text-slate-400">
+          <p className="mt-2 text-[11px] text-[#71717A] dark:text-[#A8A29E]">
             PDF only (max 10 MB). Stored in Supabase Storage bucket <code className="font-mono">portfolio-assets</code>.
           </p>
           <input
@@ -370,8 +370,8 @@ export function ProfileEditor({ onSaved }) {
       </div>
 
       {/* Identity & Links */}
-      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-50">
+      <div className="space-y-4 rounded-2xl border border-[#E7E5E4] bg-white p-6 shadow-xs dark:border-[#2E2925] dark:bg-[#1C1917]">
+        <h3 className="font-sans text-sm font-bold text-[#18181B] dark:text-[#F5F1EA]">
           Identity, Bio &amp; Social Links
         </h3>
 
@@ -544,11 +544,11 @@ export function ProfileEditor({ onSaved }) {
           </div>
         </div>
 
-        <div className="flex justify-end border-t border-slate-200 pt-4 dark:border-slate-800">
+        <div className="flex justify-end border-t border-[#E7E5E4] pt-4 dark:border-[#2E2925]">
           <button
             type="submit"
             disabled={saving || tableMissing}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#D97706] px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#B45309] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving ? (
               <>

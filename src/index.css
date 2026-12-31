@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 
@@ -6,8 +9,20 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Warm Editorial design tokens */
+  --color-editorial-bg: #FAF9F6;
+  --color-editorial-surface: #FFFFFF;
+  --color-editorial-subtle: #F5F1EA;
+  --color-editorial-hover: #FEF3C7;
+  --color-editorial-border: #E7E5E4;
+  --color-editorial-ink: #18181B;
+  --color-editorial-muted: #71717A;
+  --color-editorial-amber: #D97706;
+  --color-editorial-amber-dark: #B45309;
 }
 
 @layer base {
@@ -15,6 +30,13 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    background-color: #FAF9F6;
+    color: #18181B;
+  }
+
+  html.dark {
+    background-color: #141210;
+    color: #F5F1EA;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -27,19 +49,24 @@
     overflow-x: hidden;
   }
 
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
   :focus-visible {
-    outline: 2px solid #6366f1;
+    outline: 2px solid #D97706;
     outline-offset: 2px;
   }
 }
 
-/* Subtle architectural dot grid background for hero */
+/* Subtle warm paper-grain dot rule for editorial header accent */
 .bg-dot-grid {
-  background-image: radial-gradient(rgba(100, 116, 139, 0.22) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .dark .bg-dot-grid {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(245, 241, 234, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }

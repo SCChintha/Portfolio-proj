@@ -1,27 +1,27 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Panel — Chintha Sai Charan Portfolio</title>
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#090d16" />
+    <meta name="theme-color" content="#FAF9F6" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-    <!-- Prevent theme flash before React hydrates -->
+    <!-- Warm Editorial (Light) default; respects user toggle without flash -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('portfolio-theme');
-          var isDark = saved ? saved === 'dark' : true;
+          var saved = localStorage.getItem('portfolio-theme-editorial');
+          var isDark = saved === 'dark';
           document.documentElement.classList.toggle('dark', isDark);
         } catch (e) {
-          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('dark');
         }
       })();
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-[#090d16] dark:text-slate-50">
+  <body class="bg-[#FAF9F6] text-[#18181B] antialiased dark:bg-[#141210] dark:text-[#F5F1EA]">
     <div id="admin-root"></div>
     <script type="module" src="/src/admin/main.jsx"></script>
   </body>

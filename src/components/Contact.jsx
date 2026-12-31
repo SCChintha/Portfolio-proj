@@ -174,7 +174,7 @@ export function Contact({ profile }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-slate-200/70 bg-slate-100/50 py-20 sm:py-24 dark:border-slate-800/70 dark:bg-slate-950/40"
+      className="border-t border-[#E7E5E4] bg-[#FAF9F6] py-20 sm:py-24 dark:border-[#2E2925] dark:bg-[#141210]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -193,19 +193,19 @@ export function Contact({ profile }) {
             transition={{ duration: 0.4 }}
             className="space-y-4 lg:col-span-5"
           >
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-2xl border border-[#E7E5E4] bg-white p-6 shadow-xs transition-colors duration-200 hover:border-[#D97706]/60 dark:border-[#2E2925] dark:bg-[#1C1917]">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-teal-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7E5E4] bg-[#F5F1EA] text-[#D97706] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F59E0B]">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#71717A] dark:text-[#A8A29E]">
                       Direct Email
                     </p>
                     <a
                       href={`mailto:${profileData.email}`}
-                      className="mt-1 block truncate text-sm font-semibold text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-teal-300"
+                      className="mt-1 block truncate text-sm font-semibold text-[#18181B] transition-colors hover:text-[#B45309] dark:text-[#F5F1EA] dark:hover:text-[#F59E0B]"
                     >
                       {profileData.email}
                     </a>
@@ -216,11 +216,11 @@ export function Contact({ profile }) {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-400/50"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+                      <Check className="h-3.5 w-3.5 text-[#D97706] dark:text-[#F59E0B]" aria-hidden="true" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -233,18 +233,18 @@ export function Contact({ profile }) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-2xl border border-[#E7E5E4] bg-white p-6 shadow-xs transition-colors duration-200 hover:border-[#D97706]/60 dark:border-[#2E2925] dark:bg-[#1C1917]">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D97706]/30 bg-[#FEF3C7] text-[#B45309] dark:border-[#F59E0B]/30 dark:bg-[#D97706]/15 dark:text-[#F59E0B]">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#71717A] dark:text-[#A8A29E]">
                     Phone &amp; WhatsApp
                   </p>
                   <a
                     href={callHref}
-                    className="mt-1 block text-sm font-semibold text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-teal-300"
+                    className="mt-1 block text-sm font-semibold text-[#18181B] transition-colors hover:text-[#B45309] dark:text-[#F5F1EA] dark:hover:text-[#F59E0B]"
                   >
                     {phoneDisplay}
                   </a>
@@ -254,7 +254,7 @@ export function Contact({ profile }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Chat on WhatsApp"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-emerald-500"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#D97706] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#B45309]"
                     >
                       <WhatsAppIcon className="h-3.5 w-3.5" />
                       WhatsApp
@@ -262,7 +262,7 @@ export function Contact({ profile }) {
                     <a
                       href={callHref}
                       aria-label={`Call ${phoneDisplay}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-indigo-400 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-400/60 dark:hover:text-teal-300"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
                     >
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                       Call Now
@@ -272,19 +272,19 @@ export function Contact({ profile }) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+            <div className="rounded-2xl border border-[#E7E5E4] bg-white p-6 shadow-xs transition-colors duration-200 hover:border-[#D97706]/60 dark:border-[#2E2925] dark:bg-[#1C1917]">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-teal-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7E5E4] bg-[#F5F1EA] text-[#18181B] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA]">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#71717A] dark:text-[#A8A29E]">
                     Location
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  <p className="mt-1 text-sm font-semibold text-[#18181B] dark:text-[#F5F1EA]">
                     {profileData.location}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-[#71717A] dark:text-[#A8A29E]">
                     {profileData.availability}
                   </p>
                 </div>
@@ -296,12 +296,12 @@ export function Contact({ profile }) {
                 href={profileData.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-indigo-500/50"
+                className="flex items-center gap-3 rounded-2xl border border-[#E7E5E4] bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D97706] hover:bg-[#FEF3C7]/40 dark:border-[#2E2925] dark:bg-[#1C1917] dark:hover:border-[#D97706]/70"
               >
-                <GitHubIcon className="h-5 w-5 text-slate-800 dark:text-slate-200" />
+                <GitHubIcon className="h-5 w-5 text-[#18181B] dark:text-[#F5F1EA]" />
                 <div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">Code</p>
-                  <p className="text-sm font-bold text-slate-900 dark:text-slate-100">GitHub</p>
+                  <p className="text-xs text-[#71717A] dark:text-[#A8A29E]">Code</p>
+                  <p className="text-sm font-bold text-[#18181B] dark:text-[#F5F1EA]">GitHub</p>
                 </div>
               </a>
 
@@ -309,12 +309,12 @@ export function Contact({ profile }) {
                 href={profileData.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-teal-400/50"
+                className="flex items-center gap-3 rounded-2xl border border-[#E7E5E4] bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D97706] hover:bg-[#FEF3C7]/40 dark:border-[#2E2925] dark:bg-[#1C1917] dark:hover:border-[#D97706]/70"
               >
-                <LinkedInIcon className="h-5 w-5 text-indigo-600 dark:text-teal-400" />
+                <LinkedInIcon className="h-5 w-5 text-[#D97706] dark:text-[#F59E0B]" />
                 <div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">Network</p>
-                  <p className="text-sm font-bold text-slate-900 dark:text-slate-100">LinkedIn</p>
+                  <p className="text-xs text-[#71717A] dark:text-[#A8A29E]">Network</p>
+                  <p className="text-sm font-bold text-[#18181B] dark:text-[#F5F1EA]">LinkedIn</p>
                 </div>
               </a>
             </div>
@@ -331,7 +331,7 @@ export function Contact({ profile }) {
             <form
               noValidate
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900/85"
+              className="rounded-2xl border border-[#E7E5E4] bg-white p-6 shadow-xs sm:p-8 dark:border-[#2E2925] dark:bg-[#1C1917]"
             >
               {/* Hidden honeypot field for spam bots */}
               <div aria-hidden="true" className="hidden">
@@ -350,9 +350,9 @@ export function Contact({ profile }) {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#18181B] dark:text-[#D6D3D1]"
                   >
-                    Name <span aria-hidden="true" className="text-rose-500">*</span>
+                    Name <span aria-hidden="true" className="text-[#B91C1C] dark:text-[#F87171]">*</span>
                   </label>
                   <input
                     id="contact-name"
@@ -368,10 +368,10 @@ export function Contact({ profile }) {
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     placeholder="Your name"
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-teal-400 dark:focus:bg-slate-950"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#18181B] placeholder-[#71717A] transition-colors duration-200 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-[#2E2925] dark:bg-[#141210] dark:text-[#F5F1EA] dark:placeholder-[#78716C] dark:focus:border-[#F59E0B] dark:focus:bg-[#1C1917]"
                   />
                   {errors.name && (
-                    <p id="contact-name-error" className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
+                    <p id="contact-name-error" className="mt-1.5 text-xs text-[#B91C1C] dark:text-[#F87171]">
                       {errors.name}
                     </p>
                   )}
@@ -380,9 +380,9 @@ export function Contact({ profile }) {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#18181B] dark:text-[#D6D3D1]"
                   >
-                    Email <span aria-hidden="true" className="text-rose-500">*</span>
+                    Email <span aria-hidden="true" className="text-[#B91C1C] dark:text-[#F87171]">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -398,10 +398,10 @@ export function Contact({ profile }) {
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-teal-400 dark:focus:bg-slate-950"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#18181B] placeholder-[#71717A] transition-colors duration-200 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-[#2E2925] dark:bg-[#141210] dark:text-[#F5F1EA] dark:placeholder-[#78716C] dark:focus:border-[#F59E0B] dark:focus:bg-[#1C1917]"
                   />
                   {errors.email && (
-                    <p id="contact-email-error" className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
+                    <p id="contact-email-error" className="mt-1.5 text-xs text-[#B91C1C] dark:text-[#F87171]">
                       {errors.email}
                     </p>
                   )}
@@ -411,7 +411,7 @@ export function Contact({ profile }) {
               <div className="mt-5">
                 <label
                   htmlFor="contact-subject"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#18181B] dark:text-[#D6D3D1]"
                 >
                   Subject
                 </label>
@@ -422,16 +422,16 @@ export function Contact({ profile }) {
                   value={values.subject}
                   onChange={(e) => setValues((v) => ({ ...v, subject: e.target.value }))}
                   placeholder="Internship opportunity / Project collaboration"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-teal-400 dark:focus:bg-slate-950"
+                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#18181B] placeholder-[#71717A] transition-colors duration-200 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-[#2E2925] dark:bg-[#141210] dark:text-[#F5F1EA] dark:placeholder-[#78716C] dark:focus:border-[#F59E0B] dark:focus:bg-[#1C1917]"
                 />
               </div>
 
               <div className="mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#18181B] dark:text-[#D6D3D1]"
                 >
-                  Message <span aria-hidden="true" className="text-rose-500">*</span>
+                  Message <span aria-hidden="true" className="text-[#B91C1C] dark:text-[#F87171]">*</span>
                 </label>
                 <textarea
                   id="contact-message"
@@ -446,10 +446,10 @@ export function Contact({ profile }) {
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   placeholder="Tell me a bit about your team, role, or project..."
-                  className="w-full resize-y rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-teal-400 dark:focus:bg-slate-950"
+                  className="w-full resize-y rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#18181B] placeholder-[#71717A] transition-colors duration-200 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-[#2E2925] dark:bg-[#141210] dark:text-[#F5F1EA] dark:placeholder-[#78716C] dark:focus:border-[#F59E0B] dark:focus:bg-[#1C1917]"
                 />
                 {errors.message && (
-                  <p id="contact-message-error" className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
+                  <p id="contact-message-error" className="mt-1.5 text-xs text-[#B91C1C] dark:text-[#F87171]">
                     {errors.message}
                   </p>
                 )}
@@ -459,7 +459,7 @@ export function Contact({ profile }) {
               {submitState === 'success' && (
                 <div
                   role="status"
-                  className="mt-5 flex items-start gap-2.5 rounded-xl border border-teal-200 bg-teal-50 p-3.5 text-sm text-teal-900 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-200"
+                  className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#D97706]/35 bg-[#FEF3C7] p-3.5 text-sm text-[#92400E] dark:border-[#F59E0B]/30 dark:bg-[#D97706]/15 dark:text-[#FCD34D]"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Thanks for reaching out! Your message has been sent successfully.</span>
@@ -469,10 +469,10 @@ export function Contact({ profile }) {
               {submitState === 'preview-sent' && (
                 <div
                   role="status"
-                  className="mt-5 flex flex-col gap-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3.5 text-xs leading-relaxed text-indigo-950 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-200"
+                  className="mt-5 flex flex-col gap-2 rounded-xl border border-[#D97706]/35 bg-[#FEF3C7] p-3.5 text-xs leading-relaxed text-[#78350F] dark:border-[#F59E0B]/30 dark:bg-[#D97706]/15 dark:text-[#FCD34D]"
                 >
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-teal-400" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309] dark:text-[#F59E0B]" aria-hidden="true" />
                     <span>
                       <strong>Demo validation passed!</strong> Add your Formspree endpoint or EmailJS IDs in{' '}
                       <code className="font-mono">src/data/profile.js</code> to deliver submissions to your inbox.
@@ -481,7 +481,7 @@ export function Contact({ profile }) {
                   <div>
                     <a
                       href={mailtoFallbackHref}
-                      className="inline-flex items-center gap-1 font-semibold underline hover:text-indigo-700 dark:hover:text-teal-300"
+                      className="inline-flex items-center gap-1 font-semibold underline hover:text-[#18181B] dark:hover:text-[#F5F1EA]"
                     >
                       Or send via your default email client
                     </a>
@@ -492,7 +492,7 @@ export function Contact({ profile }) {
               {submitState === 'error' && (
                 <div
                   role="alert"
-                  className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
+                  className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] p-3.5 text-sm text-[#B91C1C] dark:border-[#F87171]/30 dark:bg-[#7F1D1D]/20 dark:text-[#FCA5A5]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{submitError}</span>
@@ -500,14 +500,14 @@ export function Contact({ profile }) {
               )}
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-xs text-slate-600 dark:text-slate-400">
+                <p className="text-xs text-[#71717A] dark:text-[#A8A29E]">
                   Delivered privately via Supabase
                 </p>
 
                 <button
                   type="submit"
                   disabled={submitState === 'submitting'}
-                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition-all hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#D97706] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-[#B45309] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitState === 'submitting' ? (
                     <>

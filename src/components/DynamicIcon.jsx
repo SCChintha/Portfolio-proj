@@ -111,7 +111,7 @@ export const SKILL_ICON_OPTIONS = [
   { value: 'check', label: 'Testing' },
 ];
 
-export function DynamicIcon({ name, className = 'h-4 w-4 shrink-0 text-indigo-600 dark:text-teal-400' }) {
+export function DynamicIcon({ name, className = 'h-4 w-4 shrink-0 text-[#D97706] dark:text-[#F59E0B]' }) {
   const IconComponent = ICON_COMPONENTS[name] || Code2;
   return <IconComponent className={className} aria-hidden="true" />;
 }

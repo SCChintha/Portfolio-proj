@@ -24,17 +24,17 @@ function CardsSkeleton({ label }) {
       {[0, 1, 2].map((idx) => (
         <div
           key={idx}
-          className="animate-pulse rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/80"
+          className="animate-pulse rounded-2xl border border-[#E7E5E4] bg-white p-5 dark:border-[#2E2925] dark:bg-[#1C1917]"
         >
           <div className="mb-3 flex items-center justify-between">
-            <div className="h-6 w-24 rounded-full bg-slate-200 dark:bg-slate-800" />
-            <div className="h-4 w-16 rounded bg-slate-200/80 dark:bg-slate-800/80" />
+            <div className="h-6 w-24 rounded-full bg-[#E7E5E4] dark:bg-[#2E2925]" />
+            <div className="h-4 w-16 rounded bg-[#F5F1EA] dark:bg-[#24201C]" />
           </div>
-          <div className="h-5 w-4/5 rounded bg-slate-200 dark:bg-slate-800" />
-          <div className="mt-2 h-3.5 w-1/2 rounded bg-slate-200/80 dark:bg-slate-800/80" />
+          <div className="h-5 w-4/5 rounded bg-[#E7E5E4] dark:bg-[#2E2925]" />
+          <div className="mt-2 h-3.5 w-1/2 rounded bg-[#F5F1EA] dark:bg-[#24201C]" />
           <div className="mt-3 space-y-1.5">
-            <div className="h-3 w-full rounded bg-slate-100 dark:bg-slate-800/70" />
-            <div className="h-3 w-5/6 rounded bg-slate-100 dark:bg-slate-800/70" />
+            <div className="h-3 w-full rounded bg-[#F5F1EA] dark:bg-[#24201C]" />
+            <div className="h-3 w-5/6 rounded bg-[#F5F1EA] dark:bg-[#24201C]" />
           </div>
         </div>
       ))}
@@ -44,7 +44,7 @@ function CardsSkeleton({ label }) {
 
 function FeaturedPill() {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/20 dark:text-amber-300">
+    <span className="inline-flex items-center gap-1 rounded-full border border-[#D97706]/35 bg-[#FEF3C7] px-2 py-0.5 text-[10px] font-bold text-[#92400E] dark:border-[#F59E0B]/35 dark:bg-[#D97706]/20 dark:text-[#FCD34D]">
       <Star className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
       Featured
     </span>
@@ -58,7 +58,7 @@ function ShowMoreButton({ expanded, hiddenCount, label, onToggle }) {
       <button
         type="button"
         onClick={onToggle}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-xs transition-colors hover:border-indigo-400 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400/60 dark:hover:text-teal-300"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] shadow-xs transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
       >
         {expanded ? (
           <>
@@ -116,7 +116,7 @@ export function Experience({
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="border-t border-slate-200/70 bg-slate-100/50 py-20 sm:py-24 dark:border-slate-800/70 dark:bg-slate-950/40"
+      className="border-t border-[#E7E5E4] bg-[#F5F1EA] py-20 sm:py-24 dark:border-[#2E2925] dark:bg-[#1A1714]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -131,30 +131,30 @@ export function Experience({
           <nav aria-label="Experience subsections" className="mb-12 flex flex-wrap gap-2">
             <a
               href="#internships"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-500/50 dark:hover:text-indigo-300"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
             >
-              <Briefcase className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+              <Briefcase className="h-3.5 w-3.5 text-[#18181B] dark:text-[#F5F1EA]" aria-hidden="true" />
               Internships
             </a>
             <a
               href="#hackathons"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-teal-400 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-500/50 dark:hover:text-teal-300"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
             >
-              <Trophy className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+              <Trophy className="h-3.5 w-3.5 text-[#D97706] dark:text-[#F59E0B]" aria-hidden="true" />
               Hackathons
             </a>
             <a
               href="#certifications"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-400 hover:text-amber-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-amber-500/50 dark:hover:text-amber-300"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
             >
-              <BadgeCheck className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <BadgeCheck className="h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
               Certifications
             </a>
             <a
               href="#achievements"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-purple-400 hover:text-purple-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-purple-500/50 dark:hover:text-purple-300"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
             >
-              <Award className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" aria-hidden="true" />
+              <Award className="h-3.5 w-3.5 text-[#71717A] dark:text-[#A8A29E]" aria-hidden="true" />
               Achievements
             </a>
           </nav>
@@ -163,24 +163,24 @@ export function Experience({
         <div className="space-y-14">
           {/* Subsection 1: Internships (LIVE from Supabase) */}
           <div id="internships" aria-labelledby="internships-heading" className="scroll-mt-24">
-            <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+            <div className="mb-6 flex items-center justify-between border-b border-[#E7E5E4] pb-3 dark:border-[#2E2925]">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#18181B] text-[#FAF9F6] dark:bg-[#292218] dark:text-[#F59E0B]">
                   <Briefcase className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
                   <h3
                     id="internships-heading"
-                    className="text-xl font-bold text-slate-900 dark:text-slate-50"
+                    className="text-xl font-bold text-[#18181B] dark:text-[#F5F1EA]"
                   >
                     Internships
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  <p className="text-xs text-[#52525B] dark:text-[#A8A29E]">
                     Industry experience &amp; internship availability
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-xs font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+              <span className="rounded-full border border-[#E7E5E4] bg-white px-3 py-1 font-mono text-xs font-semibold text-[#18181B] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA]">
                 {internships.length > 0 ? `${internships.length} Completed` : 'Open to Opportunities'}
               </span>
             </div>
@@ -197,22 +197,22 @@ export function Experience({
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.2 }}
                       transition={{ duration: 0.35, delay: idx * 0.05 }}
-                      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-indigo-500/50"
+                      className="rounded-2xl border border-[#E7E5E4] bg-white p-6 shadow-xs transition-all duration-200 hover:border-[#D97706] hover:shadow-sm dark:border-[#2E2925] dark:bg-[#1C1917] dark:hover:border-[#D97706]/70"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <h4 className="text-lg font-bold text-slate-900 dark:text-slate-50">
+                            <h4 className="text-lg font-bold text-[#18181B] dark:text-[#F5F1EA]">
                               {item.title}
                             </h4>
                             {item.featured && <FeaturedPill />}
                           </div>
-                          <p className="mt-0.5 text-sm font-medium text-indigo-700 dark:text-teal-300">
+                          <p className="mt-0.5 text-sm font-medium text-[#B45309] dark:text-[#F59E0B]">
                             {item.organization}
                             {item.location && (
                               <>
-                                <span className="text-slate-400 dark:text-slate-600"> &bull; </span>
-                                <span className="text-slate-600 dark:text-slate-400">
+                                <span className="text-[#71717A] dark:text-[#78716C]"> &bull; </span>
+                                <span className="text-[#52525B] dark:text-[#A8A29E]">
                                   {item.location}
                                 </span>
                               </>
@@ -220,7 +220,7 @@ export function Experience({
                           </p>
                         </div>
                         {item.period && (
-                          <span className="rounded-lg bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                          <span className="rounded-lg border border-[#E7E5E4] bg-[#F5F1EA] px-3 py-1 font-mono text-xs font-medium text-[#18181B] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#D6D3D1]">
                             {item.period}
                           </span>
                         )}
@@ -230,11 +230,11 @@ export function Experience({
                           {item.highlights.map((point) => (
                             <li
                               key={point}
-                              className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300"
+                              className="flex items-start gap-2.5 text-sm leading-relaxed text-[#52525B] dark:text-[#D6D3D1]"
                             >
                               <span
                                 aria-hidden="true"
-                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500 dark:bg-teal-400"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D97706] dark:bg-[#F59E0B]"
                               />
                               <span>{point}</span>
                             </li>
@@ -257,13 +257,13 @@ export function Experience({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.35 }}
-                className="flex flex-col justify-between gap-6 rounded-2xl border border-dashed border-indigo-300/80 bg-white p-6 sm:flex-row sm:items-center dark:border-indigo-500/35 dark:bg-slate-900/75"
+                className="flex flex-col justify-between gap-6 rounded-2xl border border-dashed border-[#D97706]/50 bg-white p-6 sm:flex-row sm:items-center dark:border-[#D97706]/40 dark:bg-[#1C1917]"
               >
                 <div className="space-y-2">
-                  <h4 className="text-base font-bold text-slate-900 sm:text-lg dark:text-slate-50">
+                  <h4 className="text-base font-bold text-[#18181B] sm:text-lg dark:text-[#F5F1EA]">
                     Seeking Software Engineering, Java Backend &amp; Cloud Internships
                   </h4>
-                  <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="max-w-2xl text-sm leading-relaxed text-[#52525B] dark:text-[#D6D3D1]">
                     Currently a B.Tech. CSE undergraduate (2024–2028) at KLEF with a 9.38 CGPA, hands-on
                     Spring Boot hackathon builds, and strong Java DSA fundamentals (200+ LeetCode solved).
                   </p>
@@ -272,7 +272,7 @@ export function Experience({
                       (tag) => (
                         <span
                           key={tag}
-                          className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-300"
+                          className="rounded-md border border-[#E7E5E4] bg-[#F5F1EA] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#18181B] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#D6D3D1]"
                         >
                           {tag}
                         </span>
@@ -282,7 +282,7 @@ export function Experience({
                 </div>
                 <a
                   href="#contact"
-                  className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 sm:self-center"
+                  className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#D97706] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#B45309] sm:self-center"
                 >
                   Connect for Roles
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -293,24 +293,24 @@ export function Experience({
 
           {/* Subsection 2: Hackathons (LIVE from Supabase) */}
           <div id="hackathons" aria-labelledby="hackathons-heading" className="scroll-mt-24">
-            <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+            <div className="mb-6 flex items-center justify-between border-b border-[#E7E5E4] pb-3 dark:border-[#2E2925]">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#D97706]/30 bg-[#FEF3C7] text-[#B45309] dark:border-[#F59E0B]/30 dark:bg-[#D97706]/15 dark:text-[#F59E0B]">
                   <Trophy className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
                   <h3
                     id="hackathons-heading"
-                    className="text-xl font-bold text-slate-900 dark:text-slate-50"
+                    className="text-xl font-bold text-[#18181B] dark:text-[#F5F1EA]"
                   >
                     Hackathons
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  <p className="text-xs text-[#52525B] dark:text-[#A8A29E]">
                     Smart India Hackathon &amp; campus rapid prototyping
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 font-mono text-xs font-semibold text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300">
+              <span className="rounded-full border border-[#D97706]/30 bg-[#FEF3C7] px-3 py-1 font-mono text-xs font-semibold text-[#92400E] dark:border-[#F59E0B]/30 dark:bg-[#D97706]/15 dark:text-[#FCD34D]">
                 {hackathons.length} {hackathons.length === 1 ? 'Event' : 'Events'}
               </span>
             </div>
@@ -325,7 +325,7 @@ export function Experience({
               />
             ) : (
               <>
-                <div className="relative space-y-5 before:absolute before:top-3 before:bottom-3 before:left-4 before:w-px before:bg-slate-300 sm:before:left-6 dark:before:bg-slate-800">
+                <div className="relative space-y-5 before:absolute before:top-3 before:bottom-3 before:left-4 before:w-px before:bg-[#D6D3D1] sm:before:left-6 dark:before:bg-[#2E2925]">
                   {visibleHackathons.map((item, idx) => (
                     <motion.article
                       key={item.id}
@@ -337,30 +337,30 @@ export function Experience({
                     >
                       <span
                         aria-hidden="true"
-                        className="absolute top-6 left-2.5 h-3.5 w-3.5 rounded-full bg-teal-600 ring-4 ring-slate-100 sm:left-[18px] dark:bg-teal-400 dark:ring-[#090d16]"
+                        className="absolute top-6 left-2.5 h-3.5 w-3.5 rounded-full bg-[#D97706] ring-4 ring-[#F5F1EA] sm:left-[18px] dark:bg-[#F59E0B] dark:ring-[#1A1714]"
                       />
 
-                      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-teal-400/70 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-teal-500/50">
+                      <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-xs transition-all duration-200 hover:border-[#D97706] hover:shadow-sm sm:p-6 dark:border-[#2E2925] dark:bg-[#1C1917] dark:hover:border-[#D97706]/70">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
                               {item.role && (
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300">
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D97706]/30 bg-[#FEF3C7] px-2.5 py-0.5 text-xs font-semibold text-[#92400E] dark:border-[#F59E0B]/30 dark:bg-[#D97706]/15 dark:text-[#FCD34D]">
                                   {item.role}
                                 </span>
                               )}
                               {item.featured && <FeaturedPill />}
                             </div>
-                            <h4 className="mt-2.5 text-lg font-bold text-slate-900 dark:text-slate-50">
+                            <h4 className="mt-2.5 text-lg font-bold text-[#18181B] dark:text-[#F5F1EA]">
                               {item.title}
                             </h4>
-                            <p className="mt-0.5 text-sm font-medium text-indigo-700 dark:text-teal-300">
+                            <p className="mt-0.5 text-sm font-medium text-[#B45309] dark:text-[#F59E0B]">
                               {item.organization}
                             </p>
                           </div>
 
                           {item.period && (
-                            <span className="rounded-lg bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                            <span className="rounded-lg border border-[#E7E5E4] bg-[#F5F1EA] px-3 py-1 font-mono text-xs font-medium text-[#18181B] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#D6D3D1]">
                               {item.period}
                             </span>
                           )}
@@ -371,11 +371,11 @@ export function Experience({
                             {item.highlights.map((point) => (
                               <li
                                 key={point}
-                                className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300"
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#52525B] dark:text-[#D6D3D1]"
                               >
                                 <span
                                   aria-hidden="true"
-                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600 dark:bg-teal-400"
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D97706] dark:bg-[#F59E0B]"
                                 />
                                 <span>{point}</span>
                               </li>
@@ -398,25 +398,25 @@ export function Experience({
 
           {/* Subsection 3: Certifications (LIVE from Supabase) */}
           <div id="certifications" aria-labelledby="certifications-heading" className="scroll-mt-24">
-            <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+            <div className="mb-6 flex items-center justify-between border-b border-[#E7E5E4] pb-3 dark:border-[#2E2925]">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E7E5E4] bg-white text-[#B45309] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#FBBF24]">
                   <BadgeCheck className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
                   <h3
                     id="certifications-heading"
-                    className="text-xl font-bold text-slate-900 dark:text-slate-50"
+                    className="text-xl font-bold text-[#18181B] dark:text-[#F5F1EA]"
                   >
                     Certifications
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  <p className="text-xs text-[#52525B] dark:text-[#A8A29E]">
                     Verified credentials synced live from Supabase
                   </p>
                 </div>
               </div>
               {!loading && isConfigured && !error && (
-                <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-xs font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
+                <span className="rounded-full border border-[#E7E5E4] bg-white px-3 py-1 font-mono text-xs font-semibold text-[#18181B] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA]">
                   {certifications.length} {certifications.length === 1 ? 'Credential' : 'Credentials'}
                 </span>
               )}
@@ -457,10 +457,10 @@ export function Experience({
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.35, delay: idx * 0.05 }}
-                        className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:border-amber-400/70 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-amber-500/45"
+                        className="flex flex-col overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-xs transition-all duration-200 hover:border-[#D97706] hover:shadow-sm dark:border-[#2E2925] dark:bg-[#1C1917] dark:hover:border-[#D97706]/70"
                       >
                         {safeImage && (
-                          <div className="overflow-hidden border-b border-slate-100 bg-slate-950 dark:border-slate-800">
+                          <div className="overflow-hidden border-b border-[#E7E5E4] bg-[#F5F1EA] dark:border-[#2E2925] dark:bg-[#141210]">
                             <img
                               src={safeImage}
                               alt={`${cert.title} certificate preview`}
@@ -474,34 +474,34 @@ export function Experience({
                           <div>
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
-                                  <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E5E4] bg-[#F5F1EA] px-2.5 py-0.5 text-xs font-semibold text-[#18181B] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA]">
+                                  <BadgeCheck className="h-3.5 w-3.5 text-[#D97706] dark:text-[#F59E0B]" aria-hidden="true" />
                                   {cert.category || 'Certification'}
                                 </span>
                                 {cert.featured && <FeaturedPill />}
                               </div>
                               {cert.date && (
-                                <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                                <span className="font-mono text-[11px] font-medium text-[#71717A] dark:text-[#A8A29E]">
                                   {cert.date}
                                 </span>
                               )}
                             </div>
 
-                            <h4 className="mt-3 text-base font-bold text-slate-900 dark:text-slate-50">
+                            <h4 className="mt-3 text-base font-bold text-[#18181B] dark:text-[#F5F1EA]">
                               {cert.title}
                             </h4>
-                            <p className="mt-1 text-xs font-semibold text-indigo-700 dark:text-teal-300">
+                            <p className="mt-1 text-xs font-semibold text-[#B45309] dark:text-[#F59E0B]">
                               {cert.issuer}
                             </p>
                           </div>
 
                           {safeCredential && (
-                            <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
+                            <div className="mt-4 border-t border-[#E7E5E4] pt-3 dark:border-[#2E2925]">
                               <a
                                 href={safeCredential}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline dark:text-teal-300"
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B45309] hover:underline dark:text-[#F59E0B]"
                               >
                                 Verify Credential
                                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -525,25 +525,25 @@ export function Experience({
 
           {/* Subsection 4: Achievements (LIVE from Supabase) */}
           <div id="achievements" aria-labelledby="achievements-heading" className="scroll-mt-24">
-            <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+            <div className="mb-6 flex items-center justify-between border-b border-[#E7E5E4] pb-3 dark:border-[#2E2925]">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E7E5E4] bg-white text-[#18181B] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA]">
                   <Award className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
                   <h3
                     id="achievements-heading"
-                    className="text-xl font-bold text-slate-900 dark:text-slate-50"
+                    className="text-xl font-bold text-[#18181B] dark:text-[#F5F1EA]"
                   >
                     Achievements
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  <p className="text-xs text-[#52525B] dark:text-[#A8A29E]">
                     Competitive programming milestones &amp; academic honors
                   </p>
                 </div>
               </div>
               {!loading && isConfigured && !error && (
-                <span className="rounded-full border border-purple-200 bg-purple-50 px-3 py-1 font-mono text-xs font-semibold text-purple-800 dark:border-purple-500/30 dark:bg-purple-500/15 dark:text-purple-300">
+                <span className="rounded-full border border-[#E7E5E4] bg-white px-3 py-1 font-mono text-xs font-semibold text-[#18181B] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA]">
                   {achievements.length} {achievements.length === 1 ? 'Highlight' : 'Highlights'}
                 </span>
               )}
@@ -583,47 +583,47 @@ export function Experience({
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.35, delay: idx * 0.05 }}
-                        className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-purple-400/70 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-purple-500/45"
+                        className="flex flex-col justify-between rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-xs transition-all duration-200 hover:border-[#D97706] hover:shadow-sm dark:border-[#2E2925] dark:bg-[#1C1917] dark:hover:border-[#D97706]/70"
                       >
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 dark:bg-purple-500/15">
+                              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E7E5E4] bg-[#F5F1EA] dark:border-[#2E2925] dark:bg-[#24201C]">
                                 <DynamicIcon
                                   name={item.icon || 'trophy'}
-                                  className="h-4 w-4 text-purple-700 dark:text-purple-300"
+                                  className="h-4 w-4 text-[#D97706] dark:text-[#F59E0B]"
                                 />
                               </span>
                               {item.featured && <FeaturedPill />}
                             </div>
                             {item.date && (
-                              <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                              <span className="font-mono text-[11px] font-medium text-[#71717A] dark:text-[#A8A29E]">
                                 {item.date}
                               </span>
                             )}
                           </div>
 
-                          <h4 className="mt-3 text-base font-bold text-slate-900 dark:text-slate-50">
+                          <h4 className="mt-3 text-base font-bold text-[#18181B] dark:text-[#F5F1EA]">
                             {item.title}
                           </h4>
-                          <p className="mt-1 text-xs font-semibold text-indigo-700 dark:text-teal-300">
+                          <p className="mt-1 text-xs font-semibold text-[#B45309] dark:text-[#F59E0B]">
                             {item.organization}
                           </p>
 
                           {item.description && (
-                            <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                            <p className="mt-3 text-xs leading-relaxed text-[#52525B] dark:text-[#D6D3D1]">
                               {item.description}
                             </p>
                           )}
                         </div>
 
                         {safeLink && (
-                          <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
+                          <div className="mt-4 border-t border-[#E7E5E4] pt-3 dark:border-[#2E2925]">
                             <a
                               href={safeLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline dark:text-teal-300"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B45309] hover:underline dark:text-[#F59E0B]"
                             >
                               View Profile
                               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

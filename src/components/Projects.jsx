@@ -27,23 +27,23 @@ function ProjectsSkeleton() {
       {[0, 1, 2].map((idx) => (
         <div
           key={idx}
-          className="animate-pulse overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/85"
+          className="animate-pulse overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white dark:border-[#2E2925] dark:bg-[#1C1917]"
         >
-          <div className="aspect-[16/10] w-full bg-slate-200 dark:bg-slate-800" />
+          <div className="aspect-[16/10] w-full bg-[#F5F1EA] dark:bg-[#24201C]" />
           <div className="space-y-4 p-6">
-            <div className="h-6 w-3/4 rounded-md bg-slate-200 dark:bg-slate-800" />
+            <div className="h-6 w-3/4 rounded-md bg-[#E7E5E4] dark:bg-[#2E2925]" />
             <div className="space-y-2">
-              <div className="h-3.5 w-full rounded bg-slate-200/80 dark:bg-slate-800/80" />
-              <div className="h-3.5 w-5/6 rounded bg-slate-200/80 dark:bg-slate-800/80" />
+              <div className="h-3.5 w-full rounded bg-[#F5F1EA] dark:bg-[#24201C]" />
+              <div className="h-3.5 w-5/6 rounded bg-[#F5F1EA] dark:bg-[#24201C]" />
             </div>
             <div className="flex flex-wrap gap-1.5">
               {[0, 1, 2, 3].map((tag) => (
-                <div key={tag} className="h-6 w-16 rounded-md bg-slate-100 dark:bg-slate-800/70" />
+                <div key={tag} className="h-6 w-16 rounded-md bg-[#F5F1EA] dark:bg-[#24201C]" />
               ))}
             </div>
-            <div className="flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-              <div className="h-8 w-20 rounded-lg bg-slate-200 dark:bg-slate-800" />
-              <div className="h-4 w-14 rounded bg-slate-200/80 dark:bg-slate-800/80" />
+            <div className="flex items-center justify-between border-t border-[#E7E5E4] pt-4 dark:border-[#2E2925]">
+              <div className="h-8 w-20 rounded-lg bg-[#E7E5E4] dark:bg-[#2E2925]" />
+              <div className="h-4 w-14 rounded bg-[#F5F1EA] dark:bg-[#24201C]" />
             </div>
           </div>
         </div>
@@ -88,7 +88,11 @@ export function Projects({
   const hiddenCount = Math.max(0, filteredProjects.length - INITIAL_VISIBLE_COUNT);
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="py-20 sm:py-24">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="border-t border-[#E7E5E4] bg-[#FAF9F6] py-20 sm:py-24 dark:border-[#2E2925] dark:bg-[#141210]"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
@@ -116,10 +120,10 @@ export function Projects({
                       setSelectedCategory(category);
                       setShowAll(false);
                     }}
-                    className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                    className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
                       isSelected
-                        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/25'
-                        : 'border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-400/50 dark:hover:text-teal-300'
+                        ? 'bg-[#D97706] text-white shadow-xs hover:bg-[#B45309]'
+                        : 'border border-[#E7E5E4] bg-white text-[#18181B] hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]'
                     }`}
                   >
                     {category}
@@ -168,14 +172,14 @@ export function Projects({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.96 }}
                       transition={{ duration: 0.3, delay: index * 0.04 }}
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/85 dark:hover:border-indigo-500/50 dark:hover:shadow-black/40"
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#D97706] hover:shadow-lg hover:shadow-[#18181B]/5 dark:border-[#2E2925] dark:bg-[#1C1917] dark:hover:border-[#D97706]/70 dark:hover:shadow-black/40"
                     >
                       {/* Thumbnail Trigger */}
                       <button
                         type="button"
                         onClick={() => setActiveProject(project)}
                         aria-label={`Open case study modal for ${project.title}`}
-                        className="relative block overflow-hidden bg-slate-950 text-left"
+                        className="relative block overflow-hidden border-b border-[#E7E5E4] bg-[#F5F1EA] text-left dark:border-[#2E2925] dark:bg-[#141210]"
                       >
                         {safeThumb ? (
                           <img
@@ -187,26 +191,26 @@ export function Projects({
                             className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           />
                         ) : (
-                          <div className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-950 text-slate-200">
-                            <Code2 className="h-10 w-10 text-teal-400" aria-hidden="true" />
-                            <span className="font-mono text-xs text-slate-300">
+                          <div className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#18181B] via-[#27272A] to-[#451A03] text-[#F5F1EA]">
+                            <Code2 className="h-10 w-10 text-[#F59E0B]" aria-hidden="true" />
+                            <span className="font-mono text-xs text-[#E7E5E4]">
                               {project.category}
                             </span>
                           </div>
                         )}
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-80" />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#18181B]/45 via-transparent to-transparent opacity-70" />
                         <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-full border border-white/15 bg-slate-950/80 px-3 py-1 font-mono text-xs font-semibold text-teal-300 backdrop-blur-sm">
+                          <span className="rounded-full border border-[#E7E5E4]/80 bg-[#18181B]/90 px-3 py-1 font-mono text-xs font-semibold text-[#F5F1EA]">
                             {project.category}
                           </span>
                           {project.featured && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/90 px-2.5 py-1 text-[10px] font-bold text-slate-950 backdrop-blur-sm">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[#D97706]/40 bg-[#FEF3C7] px-2.5 py-1 text-[10px] font-bold text-[#92400E]">
                               <Star className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
                               Featured
                             </span>
                           )}
                         </div>
-                        <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1 rounded-lg bg-slate-950/85 px-2.5 py-1 text-xs font-medium text-white opacity-90 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                        <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1 rounded-lg bg-[#18181B]/90 px-2.5 py-1 text-xs font-medium text-[#FAF9F6] opacity-95 transition-colors duration-200 group-hover:bg-[#D97706]">
                           Case Study
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
@@ -215,17 +219,17 @@ export function Projects({
                       {/* Card Content */}
                       <div className="flex flex-1 flex-col justify-between p-6">
                         <div>
-                          <h3 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl dark:text-slate-50">
+                          <h3 className="text-lg font-bold tracking-tight text-[#18181B] sm:text-xl dark:text-[#F5F1EA]">
                             <button
                               type="button"
                               onClick={() => setActiveProject(project)}
-                              className="text-left transition-colors hover:text-indigo-600 dark:hover:text-teal-300"
+                              className="text-left transition-colors duration-200 hover:text-[#B45309] dark:hover:text-[#F59E0B]"
                             >
                               {project.title}
                             </button>
                           </h3>
 
-                          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#52525B] dark:text-[#D6D3D1]">
                             {project.description}
                           </p>
 
@@ -234,7 +238,7 @@ export function Projects({
                               {project.tech.map((tech) => (
                                 <li
                                   key={tech}
-                                  className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-300"
+                                  className="rounded-md border border-[#E7E5E4] bg-[#F5F1EA] px-2.5 py-1 font-mono text-[11px] font-medium text-[#18181B] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#D6D3D1]"
                                 >
                                   {tech}
                                 </li>
@@ -244,7 +248,7 @@ export function Projects({
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800/80">
+                        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E7E5E4] pt-4 dark:border-[#2E2925]">
                           <div className="flex items-center gap-2.5">
                             {safeLive && (
                               <a
@@ -252,7 +256,7 @@ export function Projects({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Live demo for ${project.title}`}
-                                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-500"
+                                className="inline-flex items-center gap-1.5 rounded-xl bg-[#D97706] px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#B45309]"
                               >
                                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                                 Live Demo
@@ -264,7 +268,7 @@ export function Projects({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`GitHub repository for ${project.title}`}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-indigo-400 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-400/60 dark:hover:text-teal-300"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
                               >
                                 <GitHubIcon className="h-3.5 w-3.5" />
                                 GitHub
@@ -275,7 +279,7 @@ export function Projects({
                           <button
                             type="button"
                             onClick={() => setActiveProject(project)}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 transition-colors hover:text-indigo-500 dark:text-teal-300 dark:hover:text-teal-200"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#B45309] transition-colors duration-200 hover:text-[#92400E] dark:text-[#F59E0B] dark:hover:text-[#FCD34D]"
                           >
                             <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
                             Details
@@ -294,7 +298,7 @@ export function Projects({
                 <button
                   type="button"
                   onClick={() => setShowAll((prev) => !prev)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-indigo-400 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400/60 dark:hover:text-teal-300"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E7E5E4] bg-white px-5 py-2.5 text-sm font-semibold text-[#18181B] shadow-xs transition-all duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
                 >
                   {showAll ? (
                     <>

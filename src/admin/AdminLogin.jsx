@@ -66,19 +66,17 @@ export function AdminLogin({ isDark, onToggleTheme, isConfigured, externalError 
   const displayedError = error || externalError;
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-12">
-      {/* Subtle Ambient Background matching main portfolio */}
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#FAF9F6] px-4 py-12 dark:bg-[#141210]">
+      {/* Subtle Editorial Paper-Dot Background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-dot-grid absolute inset-0 opacity-60" />
-        <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl dark:bg-indigo-600/20" />
-        <div className="absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-teal-400/20 blur-3xl dark:bg-teal-500/15" />
       </div>
 
       {/* Top Navigation Row */}
       <div className="mb-8 flex w-full max-w-md items-center justify-between">
         <a
           href={import.meta.env.BASE_URL || '/'}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 transition-colors hover:text-indigo-600 dark:text-slate-300 dark:hover:text-teal-300"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-[#52525B] transition-colors duration-200 hover:text-[#B45309] dark:text-[#A8A29E] dark:hover:text-[#F59E0B]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Back to Portfolio
@@ -88,23 +86,23 @@ export function AdminLogin({ isDark, onToggleTheme, isConfigured, externalError 
           type="button"
           onClick={onToggleTheme}
           aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-xs transition-colors hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-teal-300"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E7E5E4] bg-white text-[#18181B] shadow-xs transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
         >
           {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
         </button>
       </div>
 
       {/* Login Card */}
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white/95 p-7 shadow-xl shadow-slate-900/5 backdrop-blur-md sm:p-8 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/40">
+      <div className="w-full max-w-md rounded-2xl border border-[#E7E5E4] bg-white p-7 shadow-lg shadow-[#18181B]/5 sm:p-8 dark:border-[#2E2925] dark:bg-[#1C1917] dark:shadow-black/40">
         <div className="mb-6 flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white shadow-sm">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#18181B] text-[#FAF9F6] shadow-xs dark:bg-[#D97706] dark:text-white">
             <Lock className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+            <h1 className="text-xl font-bold tracking-tight text-[#18181B] dark:text-[#F5F1EA]">
               Admin Sign In
             </h1>
-            <p className="text-xs text-slate-600 dark:text-slate-400">
+            <p className="text-xs text-[#71717A] dark:text-[#A8A29E]">
               Private portfolio dashboard • Owner access only
             </p>
           </div>
@@ -113,9 +111,9 @@ export function AdminLogin({ isDark, onToggleTheme, isConfigured, externalError 
         {!isConfigured && (
           <div
             role="status"
-            className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-950 dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-200"
+            className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#D97706]/35 bg-[#FEF3C7] p-3.5 text-xs leading-relaxed text-[#78350F] dark:border-[#F59E0B]/35 dark:bg-[#D97706]/15 dark:text-[#FCD34D]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309] dark:text-[#F59E0B]" aria-hidden="true" />
             <span>
               <strong>Supabase env vars missing:</strong> Add{' '}
               <code className="font-mono">VITE_SUPABASE_URL</code> and{' '}
@@ -129,7 +127,7 @@ export function AdminLogin({ isDark, onToggleTheme, isConfigured, externalError 
           <div>
             <label
               htmlFor="admin-email"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#18181B] dark:text-[#D6D3D1]"
             >
               Admin Email
             </label>
@@ -144,14 +142,14 @@ export function AdminLogin({ isDark, onToggleTheme, isConfigured, externalError 
                 if (error) setError('');
               }}
               placeholder="name@example.com"
-              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-teal-400 dark:focus:bg-slate-950"
+              className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#18181B] placeholder-[#71717A] transition-colors duration-200 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-[#2E2925] dark:bg-[#141210] dark:text-[#F5F1EA] dark:placeholder-[#78716C] dark:focus:border-[#F59E0B] dark:focus:bg-[#1C1917]"
             />
           </div>
 
           <div>
             <label
               htmlFor="admin-password"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#18181B] dark:text-[#D6D3D1]"
             >
               Password
             </label>
@@ -167,13 +165,13 @@ export function AdminLogin({ isDark, onToggleTheme, isConfigured, externalError 
                   if (error) setError('');
                 }}
                 placeholder="Enter your Supabase password"
-                className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pr-10 pl-3.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-teal-400 dark:focus:bg-slate-950"
+                className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] py-2.5 pr-10 pl-3.5 text-sm text-[#18181B] placeholder-[#71717A] transition-colors duration-200 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-[#2E2925] dark:bg-[#141210] dark:text-[#F5F1EA] dark:placeholder-[#78716C] dark:focus:border-[#F59E0B] dark:focus:bg-[#1C1917]"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-1 text-slate-500 transition-colors hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-1 text-[#71717A] transition-colors hover:text-[#18181B] dark:text-[#A8A29E] dark:hover:text-[#F5F1EA]"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -187,7 +185,7 @@ export function AdminLogin({ isDark, onToggleTheme, isConfigured, externalError 
           {displayedError && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs leading-relaxed text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
+              className="flex items-start gap-2 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] p-3 text-xs leading-relaxed text-[#B91C1C] dark:border-[#F87171]/30 dark:bg-[#7F1D1D]/20 dark:text-[#FCA5A5]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{displayedError}</span>
@@ -197,7 +195,7 @@ export function AdminLogin({ isDark, onToggleTheme, isConfigured, externalError 
           <button
             type="submit"
             disabled={submitting || !isConfigured}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#D97706] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#B45309] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? (
               <>
@@ -213,8 +211,8 @@ export function AdminLogin({ isDark, onToggleTheme, isConfigured, externalError 
           </button>
         </form>
 
-        <div className="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-[11px] text-slate-600 dark:border-slate-800 dark:text-slate-400">
-          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+        <div className="mt-6 flex items-center gap-2 border-t border-[#E7E5E4] pt-4 text-[11px] text-[#71717A] dark:border-[#2E2925] dark:text-[#A8A29E]">
+          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#D97706] dark:text-[#F59E0B]" aria-hidden="true" />
           <span>Protected by Supabase Auth &amp; PostgreSQL Row Level Security.</span>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { AdminDashboard } from './AdminDashboard';
 import { AdminLogin } from './AdminLogin';
 
 function getInitialTheme() {
-  if (typeof document === 'undefined') return true;
+  if (typeof document === 'undefined') return false;
   return document.documentElement.classList.contains('dark');
 }
 
@@ -20,14 +20,14 @@ export function AdminApp() {
     root.classList.toggle('dark', isDark);
 
     try {
-      localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('portfolio-theme-editorial', isDark ? 'dark' : 'light');
     } catch {
       // Ignore storage errors
     }
 
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', isDark ? '#090d16' : '#f8fafc');
+      themeMeta.setAttribute('content', isDark ? '#141210' : '#FAF9F6');
     }
   }, [isDark]);
 
@@ -91,9 +91,9 @@ export function AdminApp() {
 
   if (checkingAuth) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-700 dark:bg-[#090d16] dark:text-slate-300">
+      <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6] text-[#18181B] dark:bg-[#141210] dark:text-[#F5F1EA]">
         <div className="flex items-center gap-2.5 text-sm font-medium">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-600 dark:text-teal-400" aria-hidden="true" />
+          <Loader2 className="h-5 w-5 animate-spin text-[#D97706]" aria-hidden="true" />
           Checking admin session...
         </div>
       </div>
@@ -101,7 +101,7 @@ export function AdminApp() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#090d16] dark:text-slate-50">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#18181B] transition-colors duration-200 dark:bg-[#141210] dark:text-[#F5F1EA]">
       {session ? (
         <AdminDashboard
           user={session.user}

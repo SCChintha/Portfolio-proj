@@ -22,19 +22,19 @@ function SkillsSkeleton() {
       {[0, 1, 2, 3, 4].map((card) => (
         <div
           key={card}
-          className={`animate-pulse rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/80 ${
+          className={`animate-pulse rounded-2xl border border-[#E7E5E4] bg-white p-6 dark:border-[#2E2925] dark:bg-[#1C1917] ${
             card === 4 ? 'md:col-span-2 lg:col-span-1' : ''
           }`}
         >
           <div className="mb-4 space-y-2">
-            <div className="h-5 w-36 rounded-md bg-slate-200 dark:bg-slate-800" />
-            <div className="h-3 w-52 rounded-md bg-slate-200/80 dark:bg-slate-800/80" />
+            <div className="h-5 w-36 rounded-md bg-[#E7E5E4] dark:bg-[#2E2925]" />
+            <div className="h-3 w-52 rounded-md bg-[#F5F1EA] dark:bg-[#24201C]" />
           </div>
           <div className="flex flex-wrap gap-2">
             {[0, 1, 2, 3, 4, 5].map((chip) => (
               <div
                 key={chip}
-                className="h-8 w-24 rounded-xl bg-slate-100 dark:bg-slate-800/70"
+                className="h-8 w-24 rounded-xl bg-[#F5F1EA] dark:bg-[#24201C]"
               />
             ))}
           </div>
@@ -78,7 +78,7 @@ export function Skills({ skills = [], loading = false, error = '', isConfigured 
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="border-t border-slate-200/70 bg-slate-100/50 py-20 sm:py-24 dark:border-slate-800/70 dark:bg-slate-950/40"
+      className="border-t border-[#E7E5E4] bg-[#F5F1EA] py-20 sm:py-24 dark:border-[#2E2925] dark:bg-[#1A1714]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -118,18 +118,18 @@ export function Skills({ skills = [], loading = false, error = '', isConfigured 
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-indigo-500/50 ${
+                className={`rounded-2xl border border-[#E7E5E4] bg-white p-6 shadow-xs transition-all duration-200 hover:border-[#D97706] hover:shadow-md dark:border-[#2E2925] dark:bg-[#1C1917] dark:hover:border-[#D97706]/70 ${
                   idx === skillCategories.length - 1 && skillCategories.length % 3 === 2
                     ? 'md:col-span-2 lg:col-span-1'
                     : ''
                 }`}
               >
                 <div className="mb-4">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">
+                  <h3 className="text-lg font-bold text-[#18181B] dark:text-[#F5F1EA]">
                     {category.title}
                   </h3>
                   {category.subtitle && (
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                    <p className="mt-1 text-xs text-[#71717A] dark:text-[#A8A29E]">
                       {category.subtitle}
                     </p>
                   )}
@@ -139,7 +139,7 @@ export function Skills({ skills = [], loading = false, error = '', isConfigured 
                   {category.skills.map((skill) => (
                     <li
                       key={skill.id}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-slate-700/80 dark:bg-slate-800/75 dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:bg-slate-800"
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#E7E5E4] bg-[#F5F1EA] px-3 py-1.5 text-xs font-medium text-[#18181B] transition-colors duration-200 hover:border-[#D97706]/60 hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA] dark:hover:border-[#D97706]/60 dark:hover:bg-[#292218]"
                     >
                       <DynamicIcon name={skill.icon} />
                       <span>{skill.name}</span>

@@ -7,10 +7,10 @@ import {
 } from '../components/DynamicIcon';
 
 const INPUT_CLASS =
-  'w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-teal-400 dark:focus:bg-slate-950';
+  'w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-sm text-[#18181B] placeholder-[#71717A] transition-colors duration-200 focus:border-[#D97706] focus:bg-white focus:outline-none dark:border-[#2E2925] dark:bg-[#141210] dark:text-[#F5F1EA] dark:placeholder-[#78716C] dark:focus:border-[#F59E0B] dark:focus:bg-[#1C1917]';
 
 const LABEL_CLASS =
-  'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300';
+  'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#18181B] dark:text-[#D6D3D1]';
 
 const SKILL_CATEGORY_PRESETS = [
   { name: 'Languages', subtitle: 'Core programming & query languages' },
@@ -22,24 +22,24 @@ const SKILL_CATEGORY_PRESETS = [
 
 function VisibilityFeaturedRow({ featured, isVisible, onChangeFeatured, onChangeVisible }) {
   return (
-    <div className="flex flex-wrap items-center gap-5 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/50">
-      <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+    <div className="flex flex-wrap items-center gap-5 rounded-xl border border-[#E7E5E4] bg-[#F5F1EA] px-4 py-3 dark:border-[#2E2925] dark:bg-[#141210]">
+      <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#18181B] dark:text-[#F5F1EA]">
         <input
           type="checkbox"
           checked={featured}
           onChange={(e) => onChangeFeatured(e.target.checked)}
-          className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+          className="h-4 w-4 rounded border-[#D6D3D1] accent-[#D97706]"
         />
-        <Star className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+        <Star className="h-3.5 w-3.5 text-[#D97706] dark:text-[#F59E0B]" aria-hidden="true" />
         Featured (displays first)
       </label>
 
-      <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+      <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#18181B] dark:text-[#F5F1EA]">
         <input
           type="checkbox"
           checked={isVisible}
           onChange={(e) => onChangeVisible(e.target.checked)}
-          className="h-4 w-4 rounded border-slate-300 accent-teal-600"
+          className="h-4 w-4 rounded border-[#D6D3D1] accent-[#18181B] dark:accent-[#D97706]"
         />
         Show on live site (uncheck to hide)
       </label>
@@ -49,12 +49,12 @@ function VisibilityFeaturedRow({ featured, isVisible, onChangeFeatured, onChange
 
 function FormActions({ saving, isEditing, onCancel }) {
   return (
-    <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+    <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#E7E5E4] pt-4 dark:border-[#2E2925]">
       <button
         type="button"
         onClick={onCancel}
         disabled={saving}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] disabled:opacity-60 dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
       >
         <X className="h-3.5 w-3.5" aria-hidden="true" />
         Cancel
@@ -63,7 +63,7 @@ function FormActions({ saving, isEditing, onCancel }) {
       <button
         type="submit"
         disabled={saving}
-        className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white shadow-sm shadow-indigo-600/20 transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex items-center gap-1.5 rounded-xl bg-[#D97706] px-5 py-2 text-xs font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#B45309] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {saving ? (
           <>
@@ -120,7 +120,7 @@ export function InternshipForm({ initialData, saving, onSave, onCancel }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="int-title" className={LABEL_CLASS}>
-            Role / Title <span className="text-rose-500">*</span>
+            Role / Title <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="int-title"
@@ -134,7 +134,7 @@ export function InternshipForm({ initialData, saving, onSave, onCancel }) {
         </div>
         <div>
           <label htmlFor="int-org" className={LABEL_CLASS}>
-            Company / Organization <span className="text-rose-500">*</span>
+            Company / Organization <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="int-org"
@@ -254,7 +254,7 @@ export function HackathonForm({ initialData, saving, onSave, onCancel }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="hack-title" className={LABEL_CLASS}>
-            Hackathon Title <span className="text-rose-500">*</span>
+            Hackathon Title <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="hack-title"
@@ -268,7 +268,7 @@ export function HackathonForm({ initialData, saving, onSave, onCancel }) {
         </div>
         <div>
           <label htmlFor="hack-org" className={LABEL_CLASS}>
-            Organization / Event <span className="text-rose-500">*</span>
+            Organization / Event <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="hack-org"
@@ -385,7 +385,7 @@ export function CertificationForm({ initialData, saving, onSave, onCancel }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="cert-title" className={LABEL_CLASS}>
-            Title <span className="text-rose-500">*</span>
+            Title <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="cert-title"
@@ -400,7 +400,7 @@ export function CertificationForm({ initialData, saving, onSave, onCancel }) {
 
         <div>
           <label htmlFor="cert-issuer" className={LABEL_CLASS}>
-            Issuer <span className="text-rose-500">*</span>
+            Issuer <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="cert-issuer"
@@ -545,7 +545,7 @@ export function AchievementForm({ initialData, saving, onSave, onCancel }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="ach-title" className={LABEL_CLASS}>
-            Title <span className="text-rose-500">*</span>
+            Title <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="ach-title"
@@ -560,7 +560,7 @@ export function AchievementForm({ initialData, saving, onSave, onCancel }) {
 
         <div>
           <label htmlFor="ach-org" className={LABEL_CLASS}>
-            Organization <span className="text-rose-500">*</span>
+            Organization <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="ach-org"
@@ -594,10 +594,10 @@ export function AchievementForm({ initialData, saving, onSave, onCancel }) {
             Icon
           </label>
           <div className="flex items-center gap-2">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-purple-50 dark:border-slate-700 dark:bg-purple-500/15">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7E5E4] bg-[#F5F1EA] dark:border-[#2E2925] dark:bg-[#24201C]">
               <DynamicIcon
                 name={values.icon}
-                className="h-4 w-4 text-purple-700 dark:text-purple-300"
+                className="h-4 w-4 text-[#D97706] dark:text-[#F59E0B]"
               />
             </span>
             <select
@@ -631,7 +631,7 @@ export function AchievementForm({ initialData, saving, onSave, onCancel }) {
 
       <div>
         <label htmlFor="ach-desc" className={LABEL_CLASS}>
-          Description <span className="text-rose-500">*</span>
+          Description <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
         </label>
         <textarea
           id="ach-desc"
@@ -741,7 +741,7 @@ export function ProjectForm({ initialData, saving, onSave, onCancel }) {
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="sm:col-span-2">
           <label htmlFor="proj-title" className={LABEL_CLASS}>
-            Title <span className="text-rose-500">*</span>
+            Title <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="proj-title"
@@ -777,7 +777,7 @@ export function ProjectForm({ initialData, saving, onSave, onCancel }) {
 
       <div>
         <label htmlFor="proj-desc" className={LABEL_CLASS}>
-          Short Description <span className="text-rose-500">*</span>
+          Short Description <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
         </label>
         <textarea
           id="proj-desc"
@@ -880,11 +880,11 @@ export function ProjectForm({ initialData, saving, onSave, onCancel }) {
       </div>
 
       {/* Expandable Case Study Modal Details */}
-      <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
+      <div className="rounded-xl border border-[#E7E5E4] bg-[#F5F1EA] p-4 dark:border-[#2E2925] dark:bg-[#141210]">
         <button
           type="button"
           onClick={() => setShowDetails((prev) => !prev)}
-          className="flex w-full items-center justify-between text-left text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200"
+          className="flex w-full items-center justify-between text-left text-xs font-bold uppercase tracking-wider text-[#18181B] dark:text-[#F5F1EA]"
         >
           <span>Case Study Modal Details (Optional)</span>
           {showDetails ? (
@@ -1024,7 +1024,7 @@ export function SkillForm({ initialData, saving, onSave, onCancel }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="skill-name" className={LABEL_CLASS}>
-            Skill Name <span className="text-rose-500">*</span>
+            Skill Name <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="skill-name"
@@ -1039,7 +1039,7 @@ export function SkillForm({ initialData, saving, onSave, onCancel }) {
 
         <div>
           <label htmlFor="skill-category" className={LABEL_CLASS}>
-            Category <span className="text-rose-500">*</span>
+            Category <span className="text-[#B91C1C] dark:text-[#F87171]">*</span>
           </label>
           <input
             id="skill-category"
@@ -1078,7 +1078,7 @@ export function SkillForm({ initialData, saving, onSave, onCancel }) {
             Icon
           </label>
           <div className="flex items-center gap-2">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-indigo-50 dark:border-slate-700 dark:bg-slate-800">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7E5E4] bg-[#F5F1EA] dark:border-[#2E2925] dark:bg-[#24201C]">
               <DynamicIcon name={values.icon} />
             </span>
             <select

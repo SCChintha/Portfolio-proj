@@ -366,20 +366,20 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
   const missingTableError = optionalErrors[activeTab] || '';
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#090d16]">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#141210]">
       {/* Sticky Admin Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#090d16]/90">
+      <header className="sticky top-0 z-30 border-b border-[#E7E5E4] bg-[#FAF9F6]/95 backdrop-blur-sm dark:border-[#2E2925] dark:bg-[#141210]/95">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 min-w-9 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-teal-500 px-2 font-mono text-xs font-bold text-white shadow-sm">
+            <span className="flex h-9 min-w-9 items-center justify-center rounded-lg bg-[#18181B] px-2 font-mono text-xs font-bold text-[#FAF9F6] shadow-xs transition-colors hover:bg-[#D97706] dark:bg-[#D97706] dark:text-white">
               CSC
             </span>
             <div>
-              <h1 className="text-sm font-bold text-slate-900 sm:text-base dark:text-slate-50">
+              <h1 className="font-sans text-sm font-bold text-[#18181B] sm:text-base dark:text-[#F5F1EA]">
                 Portfolio Admin
               </h1>
-              <p className="hidden items-center gap-1 text-[11px] text-slate-600 sm:flex dark:text-slate-400">
-                <ShieldCheck className="h-3 w-3 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+              <p className="hidden items-center gap-1 text-[11px] text-[#71717A] sm:flex dark:text-[#A8A29E]">
+                <ShieldCheck className="h-3 w-3 text-[#D97706] dark:text-[#F59E0B]" aria-hidden="true" />
                 {user?.email}
               </p>
             </div>
@@ -390,7 +390,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
               href={import.meta.env.BASE_URL || '/'}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 sm:inline-flex dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-teal-300"
+              className="hidden items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] sm:inline-flex dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               View Live Site
@@ -400,7 +400,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400/50"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E7E5E4] bg-white text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
             >
               {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
             </button>
@@ -408,7 +408,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
             <button
               type="button"
               onClick={onLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DC2626]/25 bg-[#FEF2F2] px-3 py-2 text-xs font-semibold text-[#B91C1C] transition-colors duration-200 hover:bg-[#FEE2E2] dark:border-[#F87171]/30 dark:bg-[#7F1D1D]/20 dark:text-[#FCA5A5] dark:hover:bg-[#7F1D1D]/35"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Logout
@@ -423,9 +423,9 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center gap-2.5 rounded-2xl border border-teal-300 bg-teal-50 px-4 py-3 text-sm font-semibold text-teal-900 shadow-sm dark:border-teal-500/40 dark:bg-teal-500/15 dark:text-teal-200"
+            className="flex items-center gap-2.5 rounded-2xl border border-[#D97706]/40 bg-[#FEF3C7] px-4 py-3 text-sm font-semibold text-[#92400E] shadow-xs dark:border-[#F59E0B]/40 dark:bg-[#D97706]/20 dark:text-[#FCD34D]"
           >
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-[#D97706] dark:text-[#F59E0B]" aria-hidden="true" />
             <span>{toast.message}</span>
             {activeTabMeta?.kind === 'crud' && (
               <span className="ml-auto hidden text-xs font-normal opacity-80 sm:inline">
@@ -439,7 +439,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900 dark:border-rose-500/35 dark:bg-rose-500/10 dark:text-rose-200"
+            className="flex items-start gap-2.5 rounded-2xl border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#B91C1C] dark:border-[#F87171]/35 dark:bg-[#7F1D1D]/20 dark:text-[#FCA5A5]"
           >
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <span>{error}</span>
@@ -467,10 +467,10 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => switchTab(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all sm:text-sm ${
+                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
                   isActive
-                    ? 'border-indigo-500 bg-indigo-600 text-white shadow-sm shadow-indigo-600/20'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-teal-400/50'
+                    ? 'border-[#D97706] bg-[#D97706] text-white shadow-xs hover:bg-[#B45309]'
+                    : 'border-[#E7E5E4] bg-white text-[#18181B] hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -479,10 +479,10 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                   <span
                     className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
                       isActive
-                        ? 'bg-white/20 text-white'
+                        ? 'bg-white/25 text-white'
                         : showUnread
-                          ? 'bg-teal-100 text-teal-800 dark:bg-teal-500/20 dark:text-teal-300'
-                          : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                          ? 'bg-[#FEF3C7] text-[#92400E] dark:bg-[#D97706]/25 dark:text-[#FCD34D]'
+                          : 'bg-[#F5F1EA] text-[#52525B] dark:bg-[#24201C] dark:text-[#D6D3D1]'
                     }`}
                   >
                     {loading ? '…' : badgeText}
@@ -504,10 +504,10 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-50">
+                <h2 className="text-xl font-bold text-[#18181B] dark:text-[#F5F1EA]">
                   {activeTabMeta?.label}
                 </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
+                <p className="text-xs text-[#71717A] dark:text-[#A8A29E]">
                   {isMessagesTab
                     ? 'Private inbox submitted from your public contact form — visible only to you.'
                     : 'Drag rows (or use arrows) to reorder • Star items to feature first • Eye button hides items from the live site.'}
@@ -516,7 +516,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
 
               <div className="flex items-center gap-2">
                 {reordering && (
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-teal-300">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#B45309] dark:text-[#F59E0B]">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                     Saving order...
                   </span>
@@ -526,7 +526,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                   type="button"
                   onClick={loadAll}
                   disabled={loading}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] disabled:opacity-60 dark:border-[#2E2925] dark:bg-[#1C1917] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
                   Refresh
@@ -536,7 +536,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                   <button
                     type="button"
                     onClick={openAddForm}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-indigo-600/20 transition-colors hover:bg-indigo-500"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#D97706] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#B45309]"
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     Add New
@@ -549,9 +549,9 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
             {formOpen && isCrudTab && (
               <section
                 aria-label={editingItem ? `Edit ${activeTabMeta?.singular}` : `Add ${activeTabMeta?.singular}`}
-                className="rounded-2xl border border-indigo-300 bg-white p-6 shadow-md dark:border-indigo-500/40 dark:bg-slate-900"
+                className="rounded-2xl border border-[#D97706]/50 bg-white p-6 shadow-md dark:border-[#D97706]/40 dark:bg-[#1C1917]"
               >
-                <h3 className="mb-4 text-base font-bold text-slate-900 dark:text-slate-50">
+                <h3 className="mb-4 text-base font-bold text-[#18181B] dark:text-[#F5F1EA]">
                   {editingItem
                     ? `Edit ${activeTabMeta?.singular}`
                     : `Add New ${activeTabMeta?.singular}`}
@@ -618,7 +618,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
             {missingTableError ? (
               <div
                 role="alert"
-                className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 p-6 text-sm text-amber-950 dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-200"
+                className="rounded-2xl border border-dashed border-[#D97706]/50 bg-[#FEF3C7] p-6 text-sm text-[#78350F] dark:border-[#F59E0B]/35 dark:bg-[#D97706]/15 dark:text-[#FCD34D]"
               >
                 <p className="font-bold">{activeTabMeta?.label} table is not set up yet</p>
                 <p className="mt-1 text-xs leading-relaxed">
@@ -632,17 +632,17 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                 {[0, 1, 2].map((i) => (
                   <div
                     key={i}
-                    className="h-20 animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70"
+                    className="h-20 animate-pulse rounded-2xl border border-[#E7E5E4] bg-white dark:border-[#2E2925] dark:bg-[#1C1917]"
                   />
                 ))}
               </div>
             ) : isMessagesTab ? (
               activeItems.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900/60">
-                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <div className="rounded-2xl border border-dashed border-[#E7E5E4] bg-white p-10 text-center dark:border-[#2E2925] dark:bg-[#1C1917]">
+                  <p className="text-sm font-semibold text-[#18181B] dark:text-[#F5F1EA]">
                     No messages yet.
                   </p>
-                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-[#71717A] dark:text-[#A8A29E]">
                     Submissions from your public contact form will appear here privately.
                   </p>
                 </div>
@@ -659,37 +659,37 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                     return (
                       <article
                         key={msg.id}
-                        className={`rounded-2xl border p-5 shadow-xs transition-colors ${
+                        className={`rounded-2xl border p-5 shadow-xs transition-colors duration-200 ${
                           msg.is_read
-                            ? 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70'
-                            : 'border-teal-300 bg-white ring-1 ring-teal-500/20 dark:border-teal-500/45 dark:bg-slate-900'
+                            ? 'border-[#E7E5E4] bg-white dark:border-[#2E2925] dark:bg-[#1C1917]'
+                            : 'border-[#D97706] bg-white ring-1 ring-[#D97706]/20 dark:border-[#F59E0B]/60 dark:bg-[#1C1917]'
                         }`}
                       >
                         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                               {!msg.is_read && (
-                                <span className="h-2 w-2 rounded-full bg-teal-500" aria-label="Unread" />
+                                <span className="h-2 w-2 rounded-full bg-[#D97706] dark:bg-[#F59E0B]" aria-label="Unread" />
                               )}
-                              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-50">
+                              <h3 className="font-sans text-sm font-bold text-[#18181B] dark:text-[#F5F1EA]">
                                 {msg.subject || '(No subject)'}
                               </h3>
                               <span
                                 className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
                                   msg.is_read
-                                    ? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                                    : 'bg-teal-100 text-teal-800 dark:bg-teal-500/20 dark:text-teal-300'
+                                    ? 'bg-[#F5F1EA] text-[#52525B] dark:bg-[#24201C] dark:text-[#A8A29E]'
+                                    : 'border border-[#D97706]/30 bg-[#FEF3C7] text-[#92400E] dark:border-[#F59E0B]/30 dark:bg-[#D97706]/20 dark:text-[#FCD34D]'
                                 }`}
                               >
                                 {msg.is_read ? 'Read' : 'New'}
                               </span>
                             </div>
-                            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-                              <strong className="text-slate-800 dark:text-slate-200">{msg.name}</strong>{' '}
+                            <p className="mt-1 text-xs text-[#71717A] dark:text-[#A8A29E]">
+                              <strong className="text-[#18181B] dark:text-[#F5F1EA]">{msg.name}</strong>{' '}
                               &lt;
                               <a
                                 href={replyHref}
-                                className="text-indigo-700 hover:underline dark:text-teal-300"
+                                className="text-[#B45309] hover:underline dark:text-[#F59E0B]"
                               >
                                 {msg.email}
                               </a>
@@ -703,7 +703,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                           <div className="flex shrink-0 flex-wrap items-center gap-2">
                             <a
                               href={replyHref}
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-500"
+                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-1.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#B45309]"
                             >
                               <Reply className="h-3.5 w-3.5" aria-hidden="true" />
                               Reply
@@ -715,7 +715,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                               onClick={() =>
                                 handleToggleField(msg, 'is_read', 'Marked as read', 'Marked as unread')
                               }
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5E4] bg-white px-3 py-1.5 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] disabled:opacity-60 dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
                             >
                               {msg.is_read ? (
                                 <>
@@ -736,7 +736,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                                   type="button"
                                   disabled={isDeleting}
                                   onClick={() => handleDelete(msg.id)}
-                                  className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-60"
+                                  className="inline-flex items-center gap-1 rounded-xl bg-[#B91C1C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#991B1B] disabled:opacity-60"
                                 >
                                   {isDeleting ? (
                                     <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -749,7 +749,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                                   type="button"
                                   disabled={isDeleting}
                                   onClick={() => setConfirmDeleteId(null)}
-                                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                                  className="rounded-xl border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#18181B] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA]"
                                 >
                                   Cancel
                                 </button>
@@ -758,7 +758,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteId(msg.id)}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DC2626]/25 bg-[#FEF2F2] px-3 py-1.5 text-xs font-semibold text-[#B91C1C] transition-colors duration-200 hover:bg-[#FEE2E2] dark:border-[#F87171]/30 dark:bg-[#7F1D1D]/20 dark:text-[#FCA5A5]"
                               >
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                                 Delete
@@ -767,7 +767,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                           </div>
                         </div>
 
-                        <p className="mt-4 whitespace-pre-wrap break-words rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 text-sm leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-200">
+                        <p className="mt-4 whitespace-pre-wrap break-words rounded-xl border border-[#E7E5E4] bg-[#F5F1EA] p-3.5 text-sm leading-relaxed text-[#18181B] dark:border-[#2E2925] dark:bg-[#141210] dark:text-[#D6D3D1]">
                           {msg.message}
                         </p>
                       </article>
@@ -776,11 +776,11 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                 </div>
               )
             ) : activeItems.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900/60">
-                <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <div className="rounded-2xl border border-dashed border-[#E7E5E4] bg-white p-10 text-center dark:border-[#2E2925] dark:bg-[#1C1917]">
+                <p className="text-sm font-semibold text-[#18181B] dark:text-[#F5F1EA]">
                   No {activeTab} in Supabase yet.
                 </p>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs text-[#71717A] dark:text-[#A8A29E]">
                   Click <strong>Add New</strong> above to publish your first entry live.
                 </p>
               </div>
@@ -849,12 +849,12 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                         setDragIndex(null);
                         setDragOverIndex(null);
                       }}
-                      className={`flex flex-col justify-between gap-4 rounded-2xl border p-4 shadow-xs transition-all sm:flex-row sm:items-center ${
+                      className={`flex flex-col justify-between gap-4 rounded-2xl border p-4 shadow-xs transition-all duration-200 sm:flex-row sm:items-center ${
                         isDragOver
-                          ? 'border-indigo-500 bg-indigo-50/70 ring-2 ring-indigo-500/30 dark:bg-indigo-500/15'
+                          ? 'border-[#D97706] bg-[#FEF3C7]/70 ring-2 ring-[#D97706]/30 dark:bg-[#D97706]/15'
                           : !isVisible
-                            ? 'border-dashed border-slate-300 bg-slate-100/70 opacity-70 dark:border-slate-700 dark:bg-slate-900/40'
-                            : 'border-slate-200 bg-white hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-indigo-500/40'
+                            ? 'border-dashed border-[#D6D3D1] bg-[#F5F1EA] opacity-75 dark:border-[#3E3731] dark:bg-[#1A1714]'
+                            : 'border-[#E7E5E4] bg-white hover:border-[#D97706] dark:border-[#2E2925] dark:bg-[#1C1917] dark:hover:border-[#D97706]/60'
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-3">
@@ -862,7 +862,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                         <div className="flex shrink-0 items-center gap-1">
                           <span
                             title="Drag to reorder"
-                            className="cursor-grab text-slate-400 hover:text-slate-700 active:cursor-grabbing dark:text-slate-500 dark:hover:text-slate-200"
+                            className="cursor-grab text-[#A1A1AA] hover:text-[#18181B] active:cursor-grabbing dark:text-[#78716C] dark:hover:text-[#F5F1EA]"
                           >
                             <GripVertical className="h-4 w-4" aria-hidden="true" />
                           </span>
@@ -872,7 +872,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                               disabled={idx === 0 || reordering}
                               aria-label={`Move ${title} up`}
                               onClick={() => persistReorder(idx, idx - 1)}
-                              className="rounded p-0.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-600 disabled:opacity-30 dark:text-slate-400 dark:hover:bg-slate-800"
+                              className="rounded p-0.5 text-[#71717A] hover:bg-[#FEF3C7] hover:text-[#B45309] disabled:opacity-30 dark:text-[#A8A29E] dark:hover:bg-[#292218] dark:hover:text-[#F59E0B]"
                             >
                               <ArrowUp className="h-3 w-3" aria-hidden="true" />
                             </button>
@@ -881,7 +881,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                               disabled={idx === activeItems.length - 1 || reordering}
                               aria-label={`Move ${title} down`}
                               onClick={() => persistReorder(idx, idx + 1)}
-                              className="rounded p-0.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-600 disabled:opacity-30 dark:text-slate-400 dark:hover:bg-slate-800"
+                              className="rounded p-0.5 text-[#71717A] hover:bg-[#FEF3C7] hover:text-[#B45309] disabled:opacity-30 dark:text-[#A8A29E] dark:hover:bg-[#292218] dark:hover:text-[#F59E0B]"
                             >
                               <ArrowDown className="h-3 w-3" aria-hidden="true" />
                             </button>
@@ -892,14 +892,14 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                           <img
                             src={previewImg}
                             alt=""
-                            className="h-12 w-16 shrink-0 rounded-lg border border-slate-200 object-cover dark:border-slate-700"
+                            className="h-12 w-16 shrink-0 rounded-lg border border-[#E7E5E4] object-cover dark:border-[#2E2925]"
                           />
                         ) : iconName ? (
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 dark:bg-slate-800">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7E5E4] bg-[#F5F1EA] dark:border-[#2E2925] dark:bg-[#24201C]">
                             <DynamicIcon name={iconName} />
                           </span>
                         ) : (
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D97706]/25 bg-[#FEF3C7] text-[#B45309] dark:border-[#F59E0B]/30 dark:bg-[#D97706]/15 dark:text-[#F59E0B]">
                             {activeTab === 'internships' ? (
                               <Briefcase className="h-4 w-4" aria-hidden="true" />
                             ) : activeTab === 'hackathons' ? (
@@ -912,23 +912,23 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
 
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <h3 className="truncate text-sm font-bold text-slate-900 dark:text-slate-50">
+                            <h3 className="font-sans truncate text-sm font-bold text-[#18181B] dark:text-[#F5F1EA]">
                               {title}
                             </h3>
                             {isFeatured && (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/20 dark:text-amber-300">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-[#D97706]/35 bg-[#FEF3C7] px-2 py-0.5 font-mono text-[10px] font-bold text-[#92400E] dark:border-[#F59E0B]/35 dark:bg-[#D97706]/20 dark:text-[#FCD34D]">
                                 <Star className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
                                 Featured
                               </span>
                             )}
                             {!isVisible && (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-200 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-[#D6D3D1] bg-[#E7E5E4] px-2 py-0.5 font-mono text-[10px] font-bold text-[#52525B] dark:border-[#3E3731] dark:bg-[#2E2925] dark:text-[#A8A29E]">
                                 <EyeOff className="h-2.5 w-2.5" aria-hidden="true" />
                                 Hidden
                               </span>
                             )}
                           </div>
-                          <p className="mt-0.5 truncate text-xs text-slate-600 dark:text-slate-400">
+                          <p className="mt-0.5 truncate text-xs text-[#71717A] dark:text-[#A8A29E]">
                             {subtitle}
                           </p>
                         </div>
@@ -945,10 +945,10 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                           }
                           title={isFeatured ? 'Unfeature item' : 'Feature item (shows first)'}
                           aria-label={isFeatured ? `Unfeature ${title}` : `Feature ${title}`}
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
+                          className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors duration-200 disabled:opacity-60 ${
                             isFeatured
-                              ? 'border-amber-300 bg-amber-100 text-amber-900 hover:bg-amber-200 dark:border-amber-500/40 dark:bg-amber-500/20 dark:text-amber-300'
-                              : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-amber-300 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                              ? 'border-[#D97706]/40 bg-[#FEF3C7] text-[#92400E] hover:bg-[#FDE68A] dark:border-[#F59E0B]/40 dark:bg-[#D97706]/20 dark:text-[#FCD34D]'
+                              : 'border-[#E7E5E4] bg-white text-[#52525B] hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#D6D3D1]'
                           }`}
                         >
                           <Star
@@ -972,10 +972,10 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                           }
                           title={isVisible ? 'Hide from live site' : 'Show on live site'}
                           aria-label={isVisible ? `Hide ${title}` : `Show ${title}`}
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
+                          className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors duration-200 disabled:opacity-60 ${
                             isVisible
-                              ? 'border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 dark:border-teal-500/35 dark:bg-teal-500/15 dark:text-teal-300'
-                              : 'border-slate-300 bg-slate-200 text-slate-700 hover:bg-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200'
+                              ? 'border-[#18181B]/15 bg-[#18181B] text-[#FAF9F6] hover:bg-[#27272A] dark:border-[#D6D3D1]/20 dark:bg-[#D6D3D1] dark:text-[#18181B]'
+                              : 'border-[#D6D3D1] bg-[#E7E5E4] text-[#52525B] hover:bg-[#D6D3D1] dark:border-[#3E3731] dark:bg-[#2E2925] dark:text-[#A8A29E]'
                           }`}
                         >
                           {isVisible ? (
@@ -989,7 +989,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                         <button
                           type="button"
                           onClick={() => openEditForm(item)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-400/50"
+                          className="inline-flex items-center gap-1 rounded-xl border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D97706] hover:bg-[#FEF3C7] hover:text-[#92400E] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA] dark:hover:border-[#D97706] dark:hover:bg-[#292218]"
                         >
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                           Edit
@@ -1001,7 +1001,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                               type="button"
                               disabled={isDeleting}
                               onClick={() => handleDelete(item.id)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-60"
+                              className="inline-flex items-center gap-1 rounded-xl bg-[#B91C1C] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#991B1B] disabled:opacity-60"
                             >
                               {isDeleting ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -1014,7 +1014,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                               type="button"
                               disabled={isDeleting}
                               onClick={() => setConfirmDeleteId(null)}
-                              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                              className="rounded-xl border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#18181B] dark:border-[#2E2925] dark:bg-[#24201C] dark:text-[#F5F1EA]"
                             >
                               Cancel
                             </button>
@@ -1024,7 +1024,7 @@ export function AdminDashboard({ user, isDark, onToggleTheme, onLogout }) {
                             type="button"
                             onClick={() => setConfirmDeleteId(item.id)}
                             aria-label={`Delete ${title}`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+                            className="inline-flex items-center gap-1 rounded-xl border border-[#DC2626]/25 bg-[#FEF2F2] px-2.5 py-1.5 text-xs font-semibold text-[#B91C1C] transition-colors duration-200 hover:bg-[#FEE2E2] dark:border-[#F87171]/30 dark:bg-[#7F1D1D]/20 dark:text-[#FCA5A5]"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
