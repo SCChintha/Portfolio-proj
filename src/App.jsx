@@ -10,6 +10,7 @@ import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
 import { usePortfolioData } from './hooks/usePortfolioData';
+import { trackPageView } from './lib/analytics';
 
 function getInitialTheme() {
   if (typeof document === 'undefined') return true;
@@ -19,7 +20,10 @@ function getInitialTheme() {
 export function App() {
   const [isDark, setIsDark] = useState(getInitialTheme);
   const {
+    profile,
     projects,
+    internships,
+    hackathons,
     certifications,
     achievements,
     skills,
@@ -28,6 +32,16 @@ export function App() {
     isConfigured,
     refetch,
   } = usePortfolioData();
+
+  useEffect(() => {
+    trackPageView();
+  }, []);
+
+  useEffect(() => {
+    if (profile?.name) {
+      document.title = `${profile.name} — ${profile.role || 'Portfolio'}`;
+    }
+  }, [profile?.name, profile?.role]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -56,11 +70,15 @@ export function App() {
           Skip to main content
         </a>
 
-        <Navbar isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+        <Navbar
+          profile={profile}
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+        />
 
         <main id="main-content">
-          <Hero />
-          <About />
+          <Hero profile={profile} />
+          <About profile={profile} />
           <Skills
             skills={skills}
             loading={loading}
@@ -76,6 +94,8 @@ export function App() {
             onRetry={refetch}
           />
           <Experience
+            internships={internships}
+            hackathons={hackathons}
             certifications={certifications}
             achievements={achievements}
             loading={loading}
@@ -84,10 +104,10 @@ export function App() {
             onRetry={refetch}
           />
           <Education />
-          <Contact />
+          <Contact profile={profile} />
         </main>
 
-        <Footer />
+        <Footer profile={profile} />
       </div>
     </MotionConfig>
   );

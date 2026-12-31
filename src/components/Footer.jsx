@@ -1,9 +1,10 @@
 import { ArrowUp, Lock, Mail } from 'lucide-react';
-import { profileData } from '../data/profile';
+import { profileData as defaultProfileData } from '../data/profile';
 import { resolveAssetPath } from '../utils/assets';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
-export function Footer() {
+export function Footer({ profile }) {
+  const profileData = profile || defaultProfileData;
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {

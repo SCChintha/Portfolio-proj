@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Calendar, GraduationCap, Layers, MapPin } from 'lucide-react';
-import { profileData } from '../data/profile';
-import { resolveAssetPath } from '../utils/assets';
+import { profileData as defaultProfileData } from '../data/profile';
+import { sanitizeUrl } from '../utils/safeUrl';
 import { SectionHeading } from './SectionHeading';
 
 function HighlightIcon({ icon }) {
@@ -20,7 +20,9 @@ function HighlightIcon({ icon }) {
   }
 }
 
-export function About() {
+export function About({ profile }) {
+  const profileData = profile || defaultProfileData;
+  const avatarSrc = sanitizeUrl(profileData.avatarUrl);
   return (
     <section
       id="about"
@@ -51,7 +53,7 @@ export function About() {
               />
               <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-900 shadow-lg dark:border-slate-800">
                 <img
-                  src={resolveAssetPath(profileData.avatarUrl)}
+                  src={avatarSrc}
                   alt={profileData.avatarAlt}
                   width={400}
                   height={400}

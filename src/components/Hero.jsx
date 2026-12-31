@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, Download, Mail, Terminal } from 'lucide-react';
-import { profileData } from '../data/profile';
-import { resolveAssetPath } from '../utils/assets';
+import { profileData as defaultProfileData } from '../data/profile';
+import { trackResumeClick } from '../lib/analytics';
+import { sanitizeUrl } from '../utils/safeUrl';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 /**
@@ -46,10 +47,11 @@ function useTypingRole(roles, disabled) {
   return (roles[roleIndex] ?? '').slice(0, charCount);
 }
 
-export function Hero() {
+export function Hero({ profile }) {
+  const profileData = profile || defaultProfileData;
   const prefersReducedMotion = useReducedMotion();
   const typedRole = useTypingRole(profileData.roles, prefersReducedMotion);
-  const resumeHref = resolveAssetPath(profileData.resumeUrl);
+  const resumeHref = sanitizeUrl(profileData.resumeUrl);
 
   return (
     <section
@@ -132,16 +134,19 @@ export function Hero() {
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
-            <a
-              href={resumeHref}
-              download={`${profileData.name.replace(/\s+/g, '-')}-Resume.pdf`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400/60 dark:hover:text-teal-300"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Download Resume
-            </a>
+            {resumeHref && (
+              <a
+                href={resumeHref}
+                download={`${profileData.name.replace(/\s+/g, '-')}-Resume.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackResumeClick()}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400/60 dark:hover:text-teal-300"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download Resume
+              </a>
+            )}
           </div>
 
           {/* Social Links */}

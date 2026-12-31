@@ -10,7 +10,7 @@ import {
   MapPin,
   Send,
 } from 'lucide-react';
-import { profileData } from '../data/profile';
+import { profileData as defaultProfileData } from '../data/profile';
 import { supabase } from '../lib/supabase';
 import { SectionHeading } from './SectionHeading';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
@@ -24,7 +24,8 @@ const INITIAL_VALUES = {
   website: '',
 };
 
-export function Contact() {
+export function Contact({ profile }) {
+  const profileData = profile || defaultProfileData;
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [submitState, setSubmitState] = useState('idle');

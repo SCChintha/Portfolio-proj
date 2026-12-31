@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { profileData } from '../data/profile';
+import { profileData as defaultProfileData } from '../data/profile';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -12,7 +12,8 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export function Navbar({ isDark, onToggleTheme }) {
+export function Navbar({ profile, isDark, onToggleTheme }) {
+  const profileData = profile || defaultProfileData;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [scrolled, setScrolled] = useState(false);
