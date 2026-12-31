@@ -66,7 +66,7 @@ export const profileData = {
       label: 'Problem Solving',
       value: '200+ LeetCode',
       detail: 'CodeChef 2-Star • DSA in Java',
-      icon: 'location',
+      icon: 'code',
     },
   ],
   contact: {

@@ -152,8 +152,8 @@ export function Projects({
         ) : projects.length === 0 ? (
           <DataNotice
             variant="empty"
-            title="No projects published yet"
-            message="Add your first project inside the Admin Panel under the Projects tab to see it live here."
+            title="Projects updating soon"
+            message="Engineering case studies and repositories will be published here shortly."
           />
         ) : (
           <>

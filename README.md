@@ -29,10 +29,10 @@ npm run build
 ## Supabase Setup (Free Tier)
 
 1. Create a free project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor → New query**, paste the full contents of [supabase/schema.sql](supabase/schema.sql), and click **Run**.
-   - Creates `certifications`, `achievements`, `projects`, and `skills` tables with indexes and `updated_at` triggers.
-   - Enables **Row Level Security (RLS)** so public users can only `SELECT` and only your verified admin email can `INSERT` / `UPDATE` / `DELETE`.
-   - Seeds your existing 3 projects, 3 achievements, and 31 skills idempotently.
+2. Open **SQL Editor → New query** and run the SQL scripts in order:
+   - [supabase/schema.sql](supabase/schema.sql) — creates `certifications`, `achievements`, `projects`, and `skills` tables with indexes, `updated_at` triggers, strict RLS policies, and initial seed data.
+   - [supabase/messages.sql](supabase/messages.sql) — creates the private contact `messages` table (public `INSERT`, admin-only `SELECT`/`UPDATE`/`DELETE`).
+   - [supabase/upgrade_v2.sql](supabase/upgrade_v2.sql) — adds `featured` & `is_visible` toggles, `internships`, `hackathons`, `site_profile`, `analytics_events`, and the `portfolio-assets` storage bucket for Photo/Resume uploads.
 3. Open **Authentication → Sign In / Providers → Email** and **turn off "Enable Sign Ups"** (or disable new user sign-ups).
 4. Open **Authentication → Users → Add user → Create new user**:
    - Email: `saicharan.chintha2889@gmail.com`
@@ -63,8 +63,9 @@ npm run build
 - `.github/workflows/deploy.yml` injects them at build time automatically.
 - Admin URL on GitHub Pages: `https://scchintha.github.io/Portfolio-proj/admin.html`.
 
-## Editing Static Sections
+## Editing Content
 
-- **Bio, Resume PDF, Contact Form (Formspree / EmailJS), Internships, Hackathons, Education**: edit `src/data/profile.js`.
-- **Resume PDF**: replace `public/resume.pdf`.
+- **Live in Supabase (`/admin`)**: **Profile** (bio, links, photo & resume PDF uploads), **Projects**, **Internships**, **Hackathons**, **Certifications**, **Achievements**, **Skills**, **Messages**, and **Analytics**.
+- **Static fallback & config (`src/data/profile.js`)**: **Education**, phone/WhatsApp number, and fallback defaults when Supabase is unconfigured.
+- **Static Resume PDF**: replace `public/resume.pdf` (or upload a PDF directly from **`/admin → Profile`**).
 - **SEO / Open Graph**: update `index.html` and `public/og-image.png`.

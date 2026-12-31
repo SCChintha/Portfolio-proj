@@ -320,8 +320,8 @@ export function Experience({
             ) : hackathons.length === 0 ? (
               <DataNotice
                 variant="empty"
-                title="No hackathons published yet"
-                message="Add hackathon entries from the Admin Panel (/admin) under the Hackathons tab."
+                title="Hackathon entries updating soon"
+                message="Check back shortly for upcoming hackathon builds and team engineering highlights."
               />
             ) : (
               <>
@@ -440,8 +440,8 @@ export function Experience({
             ) : certifications.length === 0 ? (
               <DataNotice
                 variant="empty"
-                title="No certifications added yet"
-                message="Open the Admin Panel (/admin) and add your first certification — it will appear here instantly on refresh."
+                title="Certifications in progress"
+                message="Verified cloud, backend, and DevOps credentials will be published here as they are completed."
               />
             ) : (
               <>
@@ -567,8 +567,8 @@ export function Experience({
             ) : achievements.length === 0 ? (
               <DataNotice
                 variant="empty"
-                title="No achievements added yet"
-                message="Open the Admin Panel (/admin) under the Achievements tab to publish milestones."
+                title="Achievements updating soon"
+                message="Competitive programming milestones and academic honors will appear here shortly."
               />
             ) : (
               <>

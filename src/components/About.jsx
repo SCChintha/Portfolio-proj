@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Calendar, GraduationCap, Layers, MapPin } from 'lucide-react';
+import { Calendar, Code2, GraduationCap, Layers, MapPin } from 'lucide-react';
 import { profileData as defaultProfileData } from '../data/profile';
 import { sanitizeUrl } from '../utils/safeUrl';
 import { SectionHeading } from './SectionHeading';
@@ -13,6 +13,8 @@ function HighlightIcon({ icon }) {
       return <Calendar className={iconClass} aria-hidden="true" />;
     case 'focus':
       return <Layers className={iconClass} aria-hidden="true" />;
+    case 'code':
+      return <Code2 className={iconClass} aria-hidden="true" />;
     case 'location':
       return <MapPin className={iconClass} aria-hidden="true" />;
     default:

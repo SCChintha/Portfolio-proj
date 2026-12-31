@@ -106,8 +106,8 @@ export function Skills({ skills = [], loading = false, error = '', isConfigured 
         ) : skillCategories.length === 0 ? (
           <DataNotice
             variant="empty"
-            title="No skills added yet"
-            message="Sign in to the Admin Panel to add your skills across Languages, Backend, Frontend, Cloud/DevOps, and Databases."
+            title="Technical skills updating soon"
+            message="Skills across backend systems, cloud infrastructure, and web development will appear here shortly."
           />
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

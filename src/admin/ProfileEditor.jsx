@@ -501,6 +501,31 @@ export function ProfileEditor({ onSaved }) {
           </div>
         </div>
 
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="prof-leetcode" className={LABEL_CLASS}>LeetCode Profile URL</label>
+            <input
+              id="prof-leetcode"
+              type="url"
+              value={values.leetcode_url}
+              onChange={(e) => setValues((v) => ({ ...v, leetcode_url: e.target.value }))}
+              placeholder="https://leetcode.com/u/your-username/"
+              className={INPUT_CLASS}
+            />
+          </div>
+          <div>
+            <label htmlFor="prof-codechef" className={LABEL_CLASS}>CodeChef Profile URL</label>
+            <input
+              id="prof-codechef"
+              type="url"
+              value={values.codechef_url}
+              onChange={(e) => setValues((v) => ({ ...v, codechef_url: e.target.value }))}
+              placeholder="https://www.codechef.com/users/your-username"
+              className={INPUT_CLASS}
+            />
+          </div>
+        </div>
+
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label htmlFor="prof-degree" className={LABEL_CLASS}>Hero Card: Degree</label>
