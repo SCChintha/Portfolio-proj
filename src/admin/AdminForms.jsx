@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, Loader2, Save, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Loader2, Save, Star, X } from 'lucide-react';
 import {
   ACHIEVEMENT_ICON_OPTIONS,
   DynamicIcon,
@@ -19,6 +19,33 @@ const SKILL_CATEGORY_PRESETS = [
   { name: 'Cloud / DevOps', subtitle: 'Cloud platforms, containers & CI/CD' },
   { name: 'Databases & Tools', subtitle: 'Data stores, vector search & dev workflow' },
 ];
+
+function VisibilityFeaturedRow({ featured, isVisible, onChangeFeatured, onChangeVisible }) {
+  return (
+    <div className="flex flex-wrap items-center gap-5 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/50">
+      <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+        <input
+          type="checkbox"
+          checked={featured}
+          onChange={(e) => onChangeFeatured(e.target.checked)}
+          className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+        />
+        <Star className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+        Featured (displays first)
+      </label>
+
+      <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+        <input
+          type="checkbox"
+          checked={isVisible}
+          onChange={(e) => onChangeVisible(e.target.checked)}
+          className="h-4 w-4 rounded border-slate-300 accent-teal-600"
+        />
+        Show on live site (uncheck to hide)
+      </label>
+    </div>
+  );
+}
 
 function FormActions({ saving, isEditing, onCancel }) {
   return (
@@ -55,8 +82,275 @@ function FormActions({ saving, isEditing, onCancel }) {
 }
 
 /**
- * Form for creating/editing a Certification row.
- * Fields: Title, Issuer, Date, Credential URL, Image URL, Category (+ Sort Order)
+ * Internship Form: Title, Organization, Location, Period, Highlights, Featured, Visible, Sort Order
+ */
+export function InternshipForm({ initialData, saving, onSave, onCancel }) {
+  const [values, setValues] = useState({
+    title: initialData?.title || '',
+    organization: initialData?.organization || '',
+    location: initialData?.location || '',
+    period: initialData?.period || '',
+    highlightsText: Array.isArray(initialData?.highlights)
+      ? initialData.highlights.join('\n')
+      : '',
+    featured: Boolean(initialData?.featured),
+    is_visible: initialData?.is_visible !== false,
+    sort_order: initialData?.sort_order ?? 0,
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSave({
+      title: values.title.trim(),
+      organization: values.organization.trim(),
+      location: values.location.trim(),
+      period: values.period.trim(),
+      highlights: values.highlightsText
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      featured: Boolean(values.featured),
+      is_visible: Boolean(values.is_visible),
+      sort_order: Number(values.sort_order) || 0,
+    });
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="int-title" className={LABEL_CLASS}>
+            Role / Title <span className="text-rose-500">*</span>
+          </label>
+          <input
+            id="int-title"
+            type="text"
+            required
+            value={values.title}
+            onChange={(e) => setValues((v) => ({ ...v, title: e.target.value }))}
+            placeholder="Backend Engineering Intern"
+            className={INPUT_CLASS}
+          />
+        </div>
+        <div>
+          <label htmlFor="int-org" className={LABEL_CLASS}>
+            Company / Organization <span className="text-rose-500">*</span>
+          </label>
+          <input
+            id="int-org"
+            type="text"
+            required
+            value={values.organization}
+            onChange={(e) => setValues((v) => ({ ...v, organization: e.target.value }))}
+            placeholder="Acme Cloud Systems"
+            className={INPUT_CLASS}
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div>
+          <label htmlFor="int-location" className={LABEL_CLASS}>
+            Location
+          </label>
+          <input
+            id="int-location"
+            type="text"
+            value={values.location}
+            onChange={(e) => setValues((v) => ({ ...v, location: e.target.value }))}
+            placeholder="Remote / Hyderabad, India"
+            className={INPUT_CLASS}
+          />
+        </div>
+        <div>
+          <label htmlFor="int-period" className={LABEL_CLASS}>
+            Period
+          </label>
+          <input
+            id="int-period"
+            type="text"
+            value={values.period}
+            onChange={(e) => setValues((v) => ({ ...v, period: e.target.value }))}
+            placeholder="May 2027 – Jul 2027"
+            className={INPUT_CLASS}
+          />
+        </div>
+        <div>
+          <label htmlFor="int-order" className={LABEL_CLASS}>
+            Sort Order
+          </label>
+          <input
+            id="int-order"
+            type="number"
+            value={values.sort_order}
+            onChange={(e) => setValues((v) => ({ ...v, sort_order: e.target.value }))}
+            className={INPUT_CLASS}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="int-highlights" className={LABEL_CLASS}>
+          Highlights / Bullet Points (one per line)
+        </label>
+        <textarea
+          id="int-highlights"
+          rows={3}
+          value={values.highlightsText}
+          onChange={(e) => setValues((v) => ({ ...v, highlightsText: e.target.value }))}
+          placeholder={'Built REST APIs in Spring Boot\nReduced query latency by 30%'}
+          className={INPUT_CLASS}
+        />
+      </div>
+
+      <VisibilityFeaturedRow
+        featured={values.featured}
+        isVisible={values.is_visible}
+        onChangeFeatured={(v) => setValues((prev) => ({ ...prev, featured: v }))}
+        onChangeVisible={(v) => setValues((prev) => ({ ...prev, is_visible: v }))}
+      />
+
+      <FormActions saving={saving} isEditing={Boolean(initialData)} onCancel={onCancel} />
+    </form>
+  );
+}
+
+/**
+ * Hackathon Form: Title, Organization, Role, Period, Highlights, Featured, Visible, Sort Order
+ */
+export function HackathonForm({ initialData, saving, onSave, onCancel }) {
+  const [values, setValues] = useState({
+    title: initialData?.title || '',
+    organization: initialData?.organization || '',
+    role: initialData?.role || '',
+    period: initialData?.period || '',
+    highlightsText: Array.isArray(initialData?.highlights)
+      ? initialData.highlights.join('\n')
+      : '',
+    featured: Boolean(initialData?.featured),
+    is_visible: initialData?.is_visible !== false,
+    sort_order: initialData?.sort_order ?? 0,
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSave({
+      title: values.title.trim(),
+      organization: values.organization.trim(),
+      role: values.role.trim(),
+      period: values.period.trim(),
+      highlights: values.highlightsText
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      featured: Boolean(values.featured),
+      is_visible: Boolean(values.is_visible),
+      sort_order: Number(values.sort_order) || 0,
+    });
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="hack-title" className={LABEL_CLASS}>
+            Hackathon Title <span className="text-rose-500">*</span>
+          </label>
+          <input
+            id="hack-title"
+            type="text"
+            required
+            value={values.title}
+            onChange={(e) => setValues((v) => ({ ...v, title: e.target.value }))}
+            placeholder="Smart India Hackathon (SIH)"
+            className={INPUT_CLASS}
+          />
+        </div>
+        <div>
+          <label htmlFor="hack-org" className={LABEL_CLASS}>
+            Organization / Event <span className="text-rose-500">*</span>
+          </label>
+          <input
+            id="hack-org"
+            type="text"
+            required
+            value={values.organization}
+            onChange={(e) => setValues((v) => ({ ...v, organization: e.target.value }))}
+            placeholder="K L University (KLEF)"
+            className={INPUT_CLASS}
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div>
+          <label htmlFor="hack-role" className={LABEL_CLASS}>
+            Role / Achievement Badge
+          </label>
+          <input
+            id="hack-role"
+            type="text"
+            value={values.role}
+            onChange={(e) => setValues((v) => ({ ...v, role: e.target.value }))}
+            placeholder="Team Lead & Backend Developer"
+            className={INPUT_CLASS}
+          />
+        </div>
+        <div>
+          <label htmlFor="hack-period" className={LABEL_CLASS}>
+            Problem ID / Date
+          </label>
+          <input
+            id="hack-period"
+            type="text"
+            value={values.period}
+            onChange={(e) => setValues((v) => ({ ...v, period: e.target.value }))}
+            placeholder="SIH26101 / Dec 2026"
+            className={INPUT_CLASS}
+          />
+        </div>
+        <div>
+          <label htmlFor="hack-order" className={LABEL_CLASS}>
+            Sort Order
+          </label>
+          <input
+            id="hack-order"
+            type="number"
+            value={values.sort_order}
+            onChange={(e) => setValues((v) => ({ ...v, sort_order: e.target.value }))}
+            className={INPUT_CLASS}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="hack-highlights" className={LABEL_CLASS}>
+          Highlights / Bullet Points (one per line)
+        </label>
+        <textarea
+          id="hack-highlights"
+          rows={3}
+          value={values.highlightsText}
+          onChange={(e) => setValues((v) => ({ ...v, highlightsText: e.target.value }))}
+          placeholder={'Designed layered Spring Boot APIs\nCoordinated a 6-member team'}
+          className={INPUT_CLASS}
+        />
+      </div>
+
+      <VisibilityFeaturedRow
+        featured={values.featured}
+        isVisible={values.is_visible}
+        onChangeFeatured={(v) => setValues((prev) => ({ ...prev, featured: v }))}
+        onChangeVisible={(v) => setValues((prev) => ({ ...prev, is_visible: v }))}
+      />
+
+      <FormActions saving={saving} isEditing={Boolean(initialData)} onCancel={onCancel} />
+    </form>
+  );
+}
+
+/**
+ * Certification Form
  */
 export function CertificationForm({ initialData, saving, onSave, onCancel }) {
   const [values, setValues] = useState({
@@ -66,6 +360,8 @@ export function CertificationForm({ initialData, saving, onSave, onCancel }) {
     credential_url: initialData?.credential_url || '',
     image_url: initialData?.image_url || '',
     category: initialData?.category || 'Cloud',
+    featured: Boolean(initialData?.featured),
+    is_visible: initialData?.is_visible !== false,
     sort_order: initialData?.sort_order ?? 0,
   });
 
@@ -78,6 +374,8 @@ export function CertificationForm({ initialData, saving, onSave, onCancel }) {
       credential_url: values.credential_url.trim(),
       image_url: values.image_url.trim(),
       category: values.category.trim() || 'Certification',
+      featured: Boolean(values.featured),
+      is_visible: Boolean(values.is_visible),
       sort_order: Number(values.sort_order) || 0,
     });
   };
@@ -199,14 +497,20 @@ export function CertificationForm({ initialData, saving, onSave, onCancel }) {
         </div>
       </div>
 
+      <VisibilityFeaturedRow
+        featured={values.featured}
+        isVisible={values.is_visible}
+        onChangeFeatured={(v) => setValues((prev) => ({ ...prev, featured: v }))}
+        onChangeVisible={(v) => setValues((prev) => ({ ...prev, is_visible: v }))}
+      />
+
       <FormActions saving={saving} isEditing={Boolean(initialData)} onCancel={onCancel} />
     </form>
   );
 }
 
 /**
- * Form for creating/editing an Achievement row.
- * Fields: Title, Organization, Date, Description, Icon (+ Credential URL, Sort Order)
+ * Achievement Form
  */
 export function AchievementForm({ initialData, saving, onSave, onCancel }) {
   const [values, setValues] = useState({
@@ -216,6 +520,8 @@ export function AchievementForm({ initialData, saving, onSave, onCancel }) {
     description: initialData?.description || '',
     icon: initialData?.icon || 'trophy',
     credential_url: initialData?.credential_url || '',
+    featured: Boolean(initialData?.featured),
+    is_visible: initialData?.is_visible !== false,
     sort_order: initialData?.sort_order ?? 0,
   });
 
@@ -228,6 +534,8 @@ export function AchievementForm({ initialData, saving, onSave, onCancel }) {
       description: values.description.trim(),
       icon: values.icon || 'trophy',
       credential_url: values.credential_url.trim(),
+      featured: Boolean(values.featured),
+      is_visible: Boolean(values.is_visible),
       sort_order: Number(values.sort_order) || 0,
     });
   };
@@ -350,13 +658,20 @@ export function AchievementForm({ initialData, saving, onSave, onCancel }) {
         />
       </div>
 
+      <VisibilityFeaturedRow
+        featured={values.featured}
+        isVisible={values.is_visible}
+        onChangeFeatured={(v) => setValues((prev) => ({ ...prev, featured: v }))}
+        onChangeVisible={(v) => setValues((prev) => ({ ...prev, is_visible: v }))}
+      />
+
       <FormActions saving={saving} isEditing={Boolean(initialData)} onCancel={onCancel} />
     </form>
   );
 }
 
 /**
- * Form for creating/editing a Project row (including full case-study modal fields).
+ * Project Form
  */
 export function ProjectForm({ initialData, saving, onSave, onCancel }) {
   const [showDetails, setShowDetails] = useState(
@@ -379,6 +694,7 @@ export function ProjectForm({ initialData, saving, onSave, onCancel }) {
     live_url: initialData?.live_url || '',
     github_url: initialData?.github_url || '',
     featured: Boolean(initialData?.featured),
+    is_visible: initialData?.is_visible !== false,
     problem: initialData?.problem || '',
     solution: initialData?.solution || '',
     featuresText: Array.isArray(initialData?.features) ? initialData.features.join('\n') : '',
@@ -404,6 +720,7 @@ export function ProjectForm({ initialData, saving, onSave, onCancel }) {
       live_url: values.live_url.trim(),
       github_url: values.github_url.trim(),
       featured: Boolean(values.featured),
+      is_visible: Boolean(values.is_visible),
       problem: values.problem.trim(),
       solution: values.solution.trim(),
       features: values.featuresText
@@ -492,24 +809,13 @@ export function ProjectForm({ initialData, saving, onSave, onCancel }) {
           <label htmlFor="proj-order" className={LABEL_CLASS}>
             Sort Order
           </label>
-          <div className="flex items-center gap-4">
-            <input
-              id="proj-order"
-              type="number"
-              value={values.sort_order}
-              onChange={(e) => setValues((v) => ({ ...v, sort_order: e.target.value }))}
-              className={INPUT_CLASS}
-            />
-            <label className="flex shrink-0 items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-              <input
-                type="checkbox"
-                checked={values.featured}
-                onChange={(e) => setValues((v) => ({ ...v, featured: e.target.checked }))}
-                className="h-4 w-4 rounded border-slate-300 accent-indigo-600"
-              />
-              Featured
-            </label>
-          </div>
+          <input
+            id="proj-order"
+            type="number"
+            value={values.sort_order}
+            onChange={(e) => setValues((v) => ({ ...v, sort_order: e.target.value }))}
+            className={INPUT_CLASS}
+          />
         </div>
       </div>
 
@@ -664,13 +970,20 @@ export function ProjectForm({ initialData, saving, onSave, onCancel }) {
         )}
       </div>
 
+      <VisibilityFeaturedRow
+        featured={values.featured}
+        isVisible={values.is_visible}
+        onChangeFeatured={(v) => setValues((prev) => ({ ...prev, featured: v }))}
+        onChangeVisible={(v) => setValues((prev) => ({ ...prev, is_visible: v }))}
+      />
+
       <FormActions saving={saving} isEditing={Boolean(initialData)} onCancel={onCancel} />
     </form>
   );
 }
 
 /**
- * Form for creating/editing a Skill chip row.
+ * Skill Form
  */
 export function SkillForm({ initialData, saving, onSave, onCancel }) {
   const [values, setValues] = useState({
@@ -679,6 +992,8 @@ export function SkillForm({ initialData, saving, onSave, onCancel }) {
     category_subtitle:
       initialData?.category_subtitle || 'APIs, microservices, persistence & Spring AI',
     icon: initialData?.icon || 'code',
+    featured: Boolean(initialData?.featured),
+    is_visible: initialData?.is_visible !== false,
     sort_order: initialData?.sort_order ?? 10,
   });
 
@@ -698,6 +1013,8 @@ export function SkillForm({ initialData, saving, onSave, onCancel }) {
       category: values.category.trim(),
       category_subtitle: values.category_subtitle.trim(),
       icon: values.icon || 'code',
+      featured: Boolean(values.featured),
+      is_visible: Boolean(values.is_visible),
       sort_order: Number(values.sort_order) || 0,
     });
   };
@@ -792,6 +1109,13 @@ export function SkillForm({ initialData, saving, onSave, onCancel }) {
           />
         </div>
       </div>
+
+      <VisibilityFeaturedRow
+        featured={values.featured}
+        isVisible={values.is_visible}
+        onChangeFeatured={(v) => setValues((prev) => ({ ...prev, featured: v }))}
+        onChangeVisible={(v) => setValues((prev) => ({ ...prev, is_visible: v }))}
+      />
 
       <FormActions saving={saving} isEditing={Boolean(initialData)} onCancel={onCancel} />
     </form>
